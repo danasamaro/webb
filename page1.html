@@ -2,75 +2,165 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-    <style type="text/css" >
-        *{padding:0;margin:0;box-sizing: border-box}
-        header{
-            width:100%;
-            height: 100%;
-            background-image:  url("images/bkg-blu.jpg");
-            background-size: cover;
-            background-repeat: no-repeat;
-            background-position: center;
-           /* background-attachment: fixed;*/
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peace Pieces Jewelry</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
         }
-        nav{
-            width:100%;
-            height: 100px;
-            background: white;
-            color: black;
+        body {
+            background-color: #f8f1eb;
+            color: #333;
+        }
+        .header {
             display: flex;
-            justify-content: space-around;
+            justify-content: space-between;
             align-items: center;
-            font-family: sans-serif;
+            padding: 20px 50px;
+            background: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        .logo{
-            font-size: 2em;
-            letter-spacing: 2px;
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
         }
-        .menu a{
-            color: black;
-            padding: 10px 20px;
+        .nav {
+            list-style: none;
+            display: flex;
+        }
+        .nav li {
+            margin: 0 20px;
+        }
+        .nav a {
             text-decoration: none;
-
+            color: #333;
+            font-size: 18px;
+            font-weight: 500;
+            transition: color 0.3s ease;
         }
-        .h-text{
-            max-width:650px;
-            position:absolute;
+        .nav a:hover {
+            color: #d4a373;
+        }
+        .icons {
+            display: flex;
+            gap: 15px;
+        }
+        .icons i {
+            font-size: 20px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .icons i:hover {
+            color: #d4a373;
+        }
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slider img {
+            width: 100%;
+            height: auto;
+        }
+        .hero-content {
+            position: absolute;
             top: 50%;
             left: 50%;
-            transform:translate(-50%,-50%);
+            transform: translate(-50%, -50%);
             text-align: center;
-            color: black;
+            color: white;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
         }
-        .h-text span{
-            letter-spacing: 5px;
-            font-size: 30px;
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
         }
-        .h-text h1{
-            font-size: 3em;
+        .hero h1 {
+            font-size: 56px;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #d4a373;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: background 0.3s ease;
+        }
+        .btn:hover {
+            background: #b6825e;
         }
     </style>
 </head>
 <body>
-<nav>
-    <div class="logo">
-        Travel
+<header class="header">
+    <div class="logo">Peace Pieces Jewelry</div>
+    <ul class="nav">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Page</a></li>
+    </ul>
+    <div class="icons">
+        <i class="fas fa-search"></i>
+        <i class="far fa-user"></i>
+        <i class="far fa-heart"></i>
+        <i class="fas fa-shopping-cart"></i>
     </div>
-    <div class="menu">
-        <a href="#">destination</a>
-        <a href="#">contact us</a>
-        <a href="#">our sites</a>
+</header>
+
+<section class="hero">
+    <div class="slider">
+        <img src="images/onee.jpg" alt="Jewelry 1">
+        <img src="images/mix.jpg" alt="Jewelry 2">
+        <img src="images/mix2.jpg" alt="Jewelry 3">
     </div>
-
-</nav>
-<section class="h-text">
-    <span>Enjoy</span>
-    <h1>Palestinian Travel Agency</h1>
-    <br>
-    <a href="#">Let's Go</a>
-
+    <div class="hero-content">
+        <h1>Discover Timeless Elegance</h1>
+        <p>Featuring bold and beautiful designs</p>
+        <a href="#" class="btn">Shop Now</a>
+    </div>
 </section>
+
+<script>
+    let currentIndex = 0;
+    const images = document.querySelectorAll('.slider img');
+    setInterval(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        document.querySelector('.slider').style.transform = `translateX(-${currentIndex * 100}%)`;
+    }, 3000);
+</script>
 </body>
 </html>
