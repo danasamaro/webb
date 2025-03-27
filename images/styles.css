@@ -1,0 +1,57 @@
+/* General Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f0e9;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* Bestsellers Section */
+.bestsellers {
+    padding: 40px;
+}
+
+.bestsellers h2 {
+    font-size: 24px;
+    font-style: italic;
+    color: #3a2e2a;
+    margin-bottom: 20px;
+}
+
+/* Products Grid */
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Individual Product */
+.product {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 200px;
+}
+
+.product img {
+    width: 100%;
+    border-radius: 6px;
+    height: 85%;
+}
+
+.title {
+    font-size: 19px;
+    font-family: sans-serif;
+    color: #333;
+    margin-top: 10px;
+}
+
+.price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #3a2e2a;
+    margin-top: 5px;
+}
