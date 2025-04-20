@@ -1,0 +1,380 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f1eb;
+    color: #333;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* Bestsellers Section */
+
+ .bestsellers {
+     text-align: center;
+     padding: 60px 20px;
+     background-color: #f8f6f2;
+ }
+
+.bestsellers h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-family: 'Georgia', serif;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.product {
+    position: relative;
+    width: 280px;
+    overflow: hidden;
+    border-radius: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product:hover img {
+    transform: scale(1.05);
+}
+
+.product .btn {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255,255,255,0.6);
+    color: #b6825e;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid white;
+    transition: all 0.3s ease;
+    font-family: 'Arial', sans-serif;
+
+}
+.product.btn:hover {
+    background-color: white;
+    color:white;
+
+}
+
+
+.price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #3a2e2a;
+    margin-top: 5px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: white;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.logo {
+    font-size: 24px;
+    font-family: 'Playfair Display', serif;
+}
+.nav {
+    list-style: none;
+    display: flex;
+}
+.nav li {
+    margin: 0 20px;
+}
+.nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.nav a:hover {
+    color: #d4a373;
+}
+.icons {
+    display: flex;
+    gap: 15px;
+}
+.icons i {
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.icons i:hover {
+    color: #d4a373;
+}
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+.slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+.slider img {
+    width: 100%;
+    height: auto;
+}
+.hero-content {
+    position: absolute;
+    top: 83%;
+    left: 25%;
+    transform: translate(-50%, -50%);
+    text-align: left;
+    color: white;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+.hero h1 {
+    font-size: 46px;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+.btn {
+    padding: 10px 20px;
+    border: 1px solid white;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+.btn:hover {
+    background-color: white;
+    color:#b6825e;
+
+}
+
+.card {
+    width: 50%;
+    position: relative;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card-content {
+    position: absolute;
+    bottom: 0;
+    background-color: white;
+    padding: 30px;
+    width: 100%;
+}
+
+.card-content small {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+    color: #555;
+}
+
+.card-content h2 {
+    margin: 10px 0;
+    font-size: 24px;
+}
+
+.card-content button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: none;
+    border: 1px solid #d4a373;
+    color: #d4a373;
+    cursor: pointer;
+    font-weight: bold;
+}
+.card-content button:hover{
+    background-color: white;
+    color:#b6825e;
+}
+@media(max-width: 768px) {
+    .card {
+        width: 100%;
+    }
+}
+.section {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+    background: white;
+}
+
+@keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(3px, 0); }
+    50% { transform: translate(-3px, 0); }
+    75% { transform: translate(3px, 0); }
+    100% { transform: translate(0, 0); }
+}
+
+.section img:hover {
+    animation: shake .7s ease;
+}
+.product-image {
+    position: relative;
+}
+
+.overlay-text {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #3a2e2a;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+
+ a {
+    white-space: nowrap;
+}
+
+.product-plus-container {
+    position: relative;
+    display: inline-block;
+
+}
+
+.product-plus-img {
+    width: 100%;
+    display: block;
+}
+
+.plus-toggle-btn {
+    position: absolute;
+    bottom: 60%;
+    left: 42%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: black;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.plus-toggle-btn.active {
+    background: white;
+    color: black;
+    border: 1px solid black;
+}
+
+.plus-info-box {
+    display: none;
+    position: absolute;
+    bottom: 67%;
+    left: 35%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,.5);
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    text-align: center;
+    width: 200px;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    color: #3a2e2a;
+    z-index: 1;
+}
+
+.plus-info-box.show {
+    display: block;
+}
+.plus-toggle-btn:hover {
+    background: white;
+    color: black;
+    border: 1px solid black;
+}
+
+
+.social-buttons {
+    margin-top: 100px;
+    margin-bottom: 200px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    font-family: 'Arial', sans-serif;
+}
+
+.social-btn.whatsapp {
+    background-color: #25D366;
+}
+
+.social-btn.instagram {
+    background: linear-gradient(to right, #f58529, #dd2a7b, #8134af);
+}
+
+.social-btn.facebook {
+    background-color: #3b5998;
+}
+
+.social-btn.tiktok {
+    background-color: #010101;
+}
+
+.social-btn:hover {
+    opacity: 0.8;
+}
