@@ -19,7 +19,6 @@ plusBtn1.onclick = () => {
 
 
 
-
 // فتح نافذة تسجيل الدخول عند الضغط على الأيقونة
 document.getElementById("openSignup").addEventListener("click", function () {
     document.getElementById("signupModal").style.display = "none";  // إخفاء نافذة التسجيل
