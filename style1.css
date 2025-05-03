@@ -88,7 +88,7 @@ body {
 
 }
 .product img:hover{
-    background-image: url("image/bra2.webp");
+    background-image: url("images/bra2.webp");
 }
 
 .product img {
@@ -165,4 +165,24 @@ footer {
     color: white;
     padding: 15px;
     margin-top: 20px;
+}
+
+
+.price-range-container {
+    width: 300px;
+    margin: 20px auto;
+    font-family: sans-serif;
+}
+
+.inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.inputs input {
+    width: 80px;
+    padding: 5px;
+    text-align: center;
 }

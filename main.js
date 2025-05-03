@@ -65,3 +65,44 @@ document.querySelectorAll(".toggle-password").forEach(icon => {
         input.type = input.type === "password" ? "text" : "password";
     });
 });
+
+
+
+
+
+//price filter
+
+    const slider = document.getElementById('slider');
+    const minInput = document.getElementById('minPriceInput');
+    const maxInput = document.getElementById('maxPriceInput');
+
+    noUiSlider.create(slider, {
+    start: [9.99, 99.99],
+    connect: true,
+    step: 0.01,
+    range: {
+    'min': 0,
+    'max': 200
+},
+    format: {
+    to: value => parseFloat(value).toFixed(2),
+    from: value => parseFloat(value)
+}
+});
+
+    slider.noUiSlider.on('update', (values, handle) => {
+    if (handle === 0) {
+    minInput.value = values[0];
+} else {
+    maxInput.value = values[1];
+}
+});
+
+    minInput.addEventListener('change', function () {
+    slider.noUiSlider.set([this.value, null]);
+});
+
+    maxInput.addEventListener('change', function () {
+    slider.noUiSlider.set([null, this.value]);
+});
+
