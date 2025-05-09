@@ -125,10 +125,12 @@ document.getElementById("close-search").addEventListener("click", function () {
 
 //show pro
 
-    function showDetails(imageSrc, price, name) {
-    localStorage.setItem("selectedImage", imageSrc);
+
+    function showDetails(imgSrc, price, name, description) {
+    localStorage.setItem("selectedImage", imgSrc);
     localStorage.setItem("selectedPrice", price);
     localStorage.setItem("selectedName", name);
+    localStorage.setItem("selectedDescription", description);
     window.location.href = "bigPicc.html";
 }
 

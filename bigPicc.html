@@ -15,6 +15,7 @@
             const imageSrc = localStorage.getItem("selectedImage");
             const price = localStorage.getItem("selectedPrice");
             const name = localStorage.getItem("selectedName");
+            const description = localStorage.getItem("selectedDescription");
 
             if (imageSrc) {
                 document.getElementById("productImage").src = imageSrc;
@@ -26,6 +27,10 @@
 
             if (name) {
                 document.getElementById("productName").innerText = name;
+            }
+
+            if (description) {
+                document.querySelector(".description").innerText = description;
             }
         };
     </script>
@@ -235,7 +240,7 @@
 </div>
 <div class="container">
     <div class="image-section">
-        <img id="productImage"  src="" >
+        <img id="productImage" >
     </div>
 
     <div class="details-section">
@@ -245,8 +250,8 @@
                 <span style="color: green;" id="productPrice"></span>
             </div>
         </div>
-        <div class="viewers">33 people are viewing this right now</div>
-        <p class="description" >Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <div class="viewers">Available now !</div>
+        <p class="description" id="description">description</p>
 
         <div class="qty">
             <button onclick="adjustQty(-1)">-</button>
