@@ -5,7 +5,13 @@
   <title>Title</title>
   <link rel="stylesheet" href="style1.css">
   <script>
-
+    function sendImage(imgElement) {
+      // Store the image src (original version, not the hover one)
+      const originalSrc = imgElement.getAttribute("data-original");
+      localStorage.setItem("selectedImage", originalSrc);
+      // Navigate to the detail page
+      window.location.href = "bigPic.html";
+    }
   </script>
 </head>
 <body>
@@ -60,7 +66,7 @@
 
   <section class="products">
     <div class="product">
-      <img src="image/ring1.webp"onmouseover="this.src='image/ring11.webp'"onmouseout="this.src='image/ring1.webp'">
+      <img src="image/ring1.webp"onmouseover="this.src='image/ring11.webp'"onmouseout="this.src='image/ring1.webp'"onclick="sendImage('image/ring1.webp')">
       <p>59.99$</p>
       <button>Add to Cart</button>
     </div>

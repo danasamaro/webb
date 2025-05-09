@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gold Diamond Halo Ring</title>
+    <script>
+        function adjustQty(change) {
+            const qtyInput = document.getElementById('quantity');
+            let qty = parseInt(qtyInput.value);
+            qty = Math.max(1, qty + change);
+            qtyInput.value = qty;
+        }
+        const imageSrc = localStorage.getItem("selectedImage");
+        if (imageSrc) {
+            document.getElementById("productImage").src = imageSrc;
+        }
+    </script>
+
+
+    <style>
+        .header {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+        .nav {
+            list-style: none;
+            display: flex;
+        }
+        .nav li {
+            margin: 0 20px;
+
+        }
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav a:hover {
+            color: #d4a373;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            bottom: 50px;
+            max-width: 1500px;
+            margin: 40px auto;
+            background-color: white;
+            display: flex;
+            gap: 40px;
+            padding: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            height: 80%;
+            margin-top: 50px;
+        }
+
+
+        .image-section {
+            position: relative;
+            left:25px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-section img {
+            width:700px;
+            height: 700px;
+            object-fit: contain;
+        }
+
+        .details-section {
+            position: relative;
+            top:20px;
+            left:75px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+        }
+
+        .details-section h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .price del {
+            color: #888;
+        }
+
+        .viewers {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .description {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .qty {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .qty button {
+            font-size: 18px;
+            padding: 10px 20px;
+        }
+
+        .qty input {
+            width: 60px;
+            text-align: center;
+            font-size: 18px;
+            margin: 0 10px;
+        }
+
+        .actions button {
+            font-size: 18px;
+            padding: 15px 30px;
+            margin: 10px 10px 10px 0;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: black;
+            color: white;
+            width: 400px;
+            height: 60px;
+        }
+
+        .actions button:nth-child(2) {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .extra-buttons {
+            display: flex;
+            gap: 25px;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+        .extra-buttons i {
+            cursor: pointer;
+            color: #666;
+            transition: 0.2s;
+        }
+
+        .extra-buttons i:hover {
+            color: #e60023;
+        }
+
+        .payment-icons {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-icons img {
+            height: 30px;
+        }
+
+        .shipping-note {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<div>
+    <header class="header"id="accform">
+        <div class="logo">Peace Pieces Jewelry</div>
+        <ul class="nav">
+            <li><a href="#" onclick="location.href='page1.html'">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#" onclick="location.href='blog.html'">Blog</a></li>
+            <li><a href="#">Page</a></li>
+        </ul>
+        <div class="icons">
+            <i class="fas fa-search"></i>
+            <i class="far fa-user"id="login"></i>
+            <i class="far fa-heart"></i>
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+    </header>
+</div>
+<div class="container">
+    <div class="image-section">
+        <img id="productImage"  src="" >
+    </div>
+
+    <div class="details-section">
+        <h1>Gold Diamond Halo Ring</h1>
+        <div class="price">
+            <span style="color: green;">$100.00</span>
+        </div>
+        <div class="viewers">33 people are viewing this right now</div>
+        <p class="description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+
+        <div class="qty">
+            <button onclick="adjustQty(-1)">-</button>
+            <input type="number" id="quantity" value="1" min="1">
+            <button onclick="adjustQty(1)">+</button>
+        </div>
+
+        <div class="actions">
+            <button>Add to Cart</button>
+            <button>Buy Now</button>
+        </div>
+
+        <div class="extra-buttons">
+            <i class="fa-regular fa-heart" title="Add to Wishlist"></i>
+            <i class="fa-solid fa-code-compare" title="Compare"></i>
+            <i class="fa-solid fa-share-nodes" title="Share"></i>
+        </div>
+
+        <div class="payment-icons">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Apple_Pay_logo.svg" alt="Apple Pay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" alt="Amex">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Stripe_Logo%2C_revised_2016.svg" alt="Stripe">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Clearpay-logo.png" alt="Clearpay">
+        </div>
+
+        <div class="shipping-note">
+            Free worldwide shipping on all orders over $100
+        </div>
+    </div>
+
+</div>
+
+
+
+</body>
+</html>
