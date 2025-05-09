@@ -5,15 +5,7 @@
   <title>Rings</title>
   <link rel="stylesheet" href="style1.css">
 
-  <script>
-    function sendImage(imgElement) {
-      // Store the image src (original version, not the hover one)
-      const originalSrc = imgElement.getAttribute("data-original");
-      localStorage.setItem("selectedImage", originalSrc);
-      // Navigate to the detail page
-      window.location.href = "bigPicc.html";
-    }
-  </script>
+
 </head>
 <body>
 
@@ -40,7 +32,7 @@
 
 </div>
 <div class="container">
-  <aside class="sidebar" style="margin-right:20% ">
+  <aside class="sidebar" style="margin-right:25px ">
     <h2>Categories</h2>
     <ul>
       <li><input type="radio" id="bracelets" name="cat" onclick="location.href='Bracelet.html'"><label for="bracelets">bracelets</label></li>
@@ -61,39 +53,46 @@
   </aside>
 
   <section class="products" style="margin-right:23px">
-    <div class="product">
-      <img src="images/ring1.webp" onmouseover="this.src='images/ring11.webp'" onmouseout="this.src='images/ring1.webp'" onclick="sendImage('images/ring1.webp')">
+    <div class="product" onclick="showDetails('images/ring1.webp', '59.99$', 'Royal Elegance Ring')">
+      <img src="images/ring1.webp">
+      <h3>Royal Elegance Ring</h3>
       <p>59.99$</p>
       <button>Add to Cart</button>
     </div>
-    <div class="product">
-      <img src="images/ring2.webp" onmouseover="this.src='images/ring22.webp'" onmouseout="this.src='images/ring2.webp'">
-
+    <div class="product" onclick="showDetails('images/ring2.webp', '49.99$', 'Moonlight Spark Ring')">
+      <img src="images/ring2.webp">
+      <h3>Moonlight Spark Ring</h3>
       <p>49.99$</p>
       <button>Add to Cart</button>
     </div>
-    <div class="product">
-      <img src="images/ring333.webp" onmouseover="this.src='images/ring33.webp'" onmouseout="this.src='images/ring333.webp'">
+    <div class="product" onclick="showDetails('images/ring333.webp', '49.99$', 'Crystal Charm Ring')">
+      <img src="images/ring333.webp">
+      <h3>Crystal Charm Ring</h3>
       <p>49.99$</p>
       <button>Add to Cart</button>
     </div>
-    <div class="product">
-      <img src="images/ring4.webp" onmouseover="this.src='images/ring44.webp'" onmouseout="this.src='images/ring4.webp'">
+    <div class="product" onclick="showDetails('images/ring4.webp', '100.99$', 'Golden Crown Ring')">
+      <img src="images/ring4.webp">
+      <h3>Golden Crown Ring</h3>
       <p>100.99$</p>
       <button>Add to Cart</button>
     </div>
-    <div class="product">
-      <img src="images/ring5.webp" onmouseover="this.src='images/ring55.webp'" onmouseout="this.src='images/ring5.webp'">
+    <div class="product" onclick="showDetails('images/ring5.webp', '150.99$', 'Diamond Halo Ring')">
+      <img src="images/ring5.webp">
+      <h3>Diamond Halo Ring</h3>
       <p>150.99$</p>
       <button>Add to Cart</button>
     </div>
-    <div class="product">
-      <img src="images/ring6.webp" onmouseover="this.src='images/ring66.webp'" onmouseout="this.src='images/ring6.webp'" alt="">
+    <div class="product" onclick="showDetails('images/ring6.webp', '49.99$', 'Twilight Shine Ring')">
+      <img src="images/ring6.webp">
+      <h3>Twilight Shine Ring</h3>
       <p>49.99$</p>
       <button>Add to Cart</button>
     </div>
-
   </section>
+
+
+
 </div>
 <footer class="footer">
   <div class="footer-container">
@@ -119,6 +118,9 @@
     </div>
   </div>
 </footer>
+
+
+<script src="main.js"></script>
 
 </body>
 </html>

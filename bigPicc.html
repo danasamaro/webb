@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Gold Diamond Halo Ring</title>
+    <title>Peace Pieces Jewelry</title>
     <script>
         function adjustQty(change) {
             const qtyInput = document.getElementById('quantity');
@@ -10,11 +10,27 @@
             qty = Math.max(1, qty + change);
             qtyInput.value = qty;
         }
-        const imageSrc = localStorage.getItem("selectedImage");
-        if (imageSrc) {
-            document.getElementById("productImage").src = imageSrc;
-        }
+
+        window.onload = function() {
+            const imageSrc = localStorage.getItem("selectedImage");
+            const price = localStorage.getItem("selectedPrice");
+            const name = localStorage.getItem("selectedName");
+
+            if (imageSrc) {
+                document.getElementById("productImage").src = imageSrc;
+            }
+
+            if (price) {
+                document.getElementById("productPrice").innerText = "$" + price;
+            }
+
+            if (name) {
+                document.getElementById("productName").innerText = name;
+            }
+        };
     </script>
+
+
 
 
     <style>
@@ -56,7 +72,7 @@
             color: #d4a373;
         }
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Playfair Display', serif;
             background-color: #f9f9f9;
             margin: 0;
             padding: 0;
@@ -64,7 +80,7 @@
 
         .container {
             bottom: 50px;
-            max-width: 1500px;
+            max-width: 1300px;
             margin: 40px auto;
             background-color: white;
             display: flex;
@@ -72,7 +88,7 @@
             padding: 10px;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
             height: 80%;
-            margin-top: 50px;
+
         }
 
 
@@ -201,18 +217,17 @@
 </head>
 <body>
 <div>
-    <header class="header"id="accform">
+    <header class="header" id="accform">
         <div class="logo">Peace Pieces Jewelry</div>
         <ul class="nav">
             <li><a href="#" onclick="location.href='page1.html'">Home</a></li>
             <li><a href="#">Shop</a></li>
             <li><a href="#">Products</a></li>
-            <li><a href="#" onclick="location.href='blog.html'">Blog</a></li>
             <li><a href="#">Page</a></li>
         </ul>
         <div class="icons">
             <i class="fas fa-search"></i>
-            <i class="far fa-user"id="login"></i>
+            <i class="far fa-user" id="login"></i>
             <i class="far fa-heart"></i>
             <i class="fas fa-shopping-cart"></i>
         </div>
@@ -224,12 +239,14 @@
     </div>
 
     <div class="details-section">
-        <h1>Gold Diamond Halo Ring</h1>
+        <h1 id="productName">Product Name</h1>
         <div class="price">
-            <span style="color: green;">$100.00</span>
+            <div class="price">
+                <span style="color: green;" id="productPrice"></span>
+            </div>
         </div>
         <div class="viewers">33 people are viewing this right now</div>
-        <p class="description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <p class="description" >Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
 
         <div class="qty">
             <button onclick="adjustQty(-1)">-</button>

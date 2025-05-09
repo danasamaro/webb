@@ -5,14 +5,8 @@
     <title>necklaces</title>
     <link rel="stylesheet" href="style1.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.css">
-    <style>
-
-
-    </style>
 </head>
 <body>
-
-<script src="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.js"></script>
 
 <header class="header" id="accform">
     <div class="logo">Peace Pieces Jewelry</div>
@@ -57,30 +51,38 @@
 
     </aside>
 
-    <section class="products" style="margin-right:25px ">
-        <div class="product">
+    <section class="products" style="margin-right:25px">
+        <div class="product" onclick="showDetails('images/ne1.webp', '49.99$', 'Elegant Pearl Necklace')">
             <img src="images/ne1.webp">
+            <h3>Elegant Pearl Necklace</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
+
+        <div class="product" onclick="showDetails('images/ne2.webp', '49.99$', 'Classic Gold Necklace')">
             <img src="images/ne2.webp">
+            <h3>Classic Gold Necklace</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
+
+        <div class="product" onclick="showDetails('images/ne3.jpg', '49.99$', 'Diamond Charm Necklace')">
             <img src="images/ne3.jpg">
+            <h3>Diamond Charm Necklace</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
+
+        <div class="product" onclick="showDetails('images/ne4.webp', '49.99$', 'Minimalist Silver Necklace')">
             <img src="images/ne4.webp">
+            <h3>Minimalist Silver Necklace</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-
-
     </section>
+
+
+
 </div>
 <footer class="footer">
     <div class="footer-container">
@@ -113,6 +115,6 @@
 
 
 <script src="main.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.js"></script>
 </body>
 </html>
