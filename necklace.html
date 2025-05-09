@@ -2,16 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>necklaces</title>
     <link rel="stylesheet" href="style1.css">
-    <script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.css">
 
-    </script>
 </head>
 <body>
+<script src="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.js"></script>
 
-
-</div>
 <header class="header"id="accform">
     <div class="logo">Peace Pieces Jewelry</div>
     <ul class="nav">
@@ -30,7 +28,7 @@
     </div>
 </header>
 <div class="back">
-    <img src="image/background.jpg">
+    <img src="images/background.jpg">
 
 </div>
 <div class="container">
@@ -43,10 +41,16 @@
             <li><input type="radio" id="Rings"name="cat"onclick="location.href='ringsDina.html'"><label for="Rings">Rings</label></li>
         </ul>
 
-        <h2>Price</h2>
-        <input type="range" min="39" max="300"value="100" class="price-ranger">
-        <p>Range:<span id="price-value">$100</span></p>
-        <h2>Size</h2>
+        <div class="price-range-container">
+            <label><strong>PRICE</strong></label>
+            <div id="slider"></div>
+            <div class="inputs">
+                <input type="number" id="minPriceInput" placeholder="Minimum" />
+                <span> - </span>
+                <input type="number" id="maxPriceInput" placeholder="Maximum" />
+            </div>
+        </div>
+
         <ul>
             <li><input type="radio" id="Small"name="sizee"><label for="Small">Small</label></li>
             <li><input type="radio" id="Medium"name="sizee"><label for="Medium">Medium</label></li>
@@ -55,24 +59,24 @@
         </ul>
     </aside>
 
-    <section class="products">
+    <section class="products" style="margin-right:23px ">
         <div class="product">
-            <img src="image/ne1.webp">
+            <img src="images/ne1.webp">
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
         <div class="product">
-            <img src="image/ne2.webp">
+            <img src="images/ne2.webp">
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
         <div class="product">
-            <img src="image/ne3.jpg">
+            <img src="images/ne3.jpg">
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
         <div class="product">
-            <img src="image/ne4.webp">
+            <img src="images/ne4.webp">
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
@@ -104,6 +108,13 @@
         </div>
     </div>
 </footer>
+
+
+
+
+
+
+<script src="main.js"></script>
 
 </body>
 </html>

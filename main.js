@@ -14,3 +14,112 @@ plusBtn1.onclick = () => {
     plusBtn1.classList.toggle('active');
     infoBox1.classList.toggle('show');
 };
+
+
+
+
+
+// فتح نافذة تسجيل الدخول عند الضغط على الأيقونة
+document.getElementById("openSignup").addEventListener("click", function () {
+    document.getElementById("signupModal").style.display = "none";  // إخفاء نافذة التسجيل
+    document.getElementById("signinModal").style.display = "block"; // عرض نافذة تسجيل الدخول
+});
+
+// إغلاق نافذة تسجيل الدخول عند الضغط على زر الإغلاق
+document.getElementById("closeSignin").addEventListener("click", function () {
+    document.getElementById("signinModal").style.display = "none";
+});
+
+// إغلاق نافذة التسجيل عند الضغط على زر الإغلاق
+document.getElementById("closeSignup").addEventListener("click", function () {
+    document.getElementById("signupModal").style.display = "none";
+});
+
+// التبديل إلى نافذة التسجيل عند الضغط على "Sign up"
+document.getElementById("toSignup").addEventListener("click", function (e) {
+    e.preventDefault(); // منع التحميل
+    document.getElementById("signinModal").style.display = "none";  // إخفاء نافذة تسجيل الدخول
+    document.getElementById("signupModal").style.display = "block"; // عرض نافذة التسجيل
+});
+
+// التبديل إلى نافذة تسجيل الدخول عند الضغط على "Sign in"
+document.getElementById("toSignin").addEventListener("click", function (e) {
+    e.preventDefault(); // منع التحميل
+    document.getElementById("signupModal").style.display = "none";  // إخفاء نافذة التسجيل
+    document.getElementById("signinModal").style.display = "block"; // عرض نافذة تسجيل الدخول
+});
+
+// إغلاق النوافذ إذا ضغطت خارج المحتوى
+window.addEventListener("click", function (event) {
+    const signinModal = document.getElementById("signinModal");
+    const signupModal = document.getElementById("signupModal");
+
+    if (event.target === signinModal) signinModal.style.display = "none";
+    if (event.target === signupModal) signupModal.style.display = "none";
+});
+
+// عرض/إخفاء كلمة المرور
+document.querySelectorAll(".toggle-password").forEach(icon => {
+    icon.addEventListener("click", function () {
+        const input = this.previousElementSibling;
+        input.type = input.type === "password" ? "text" : "password";
+    });
+});
+
+
+
+
+
+
+
+//cart
+const cartBtn = document.getElementById("cartToggleBtn");
+const cartPanel = document.getElementById("cartPanel");
+const cartClose = document.getElementById("cartPanelClose");
+
+cartBtn.addEventListener("click", function () {
+    cartPanel.style.display = "block";
+});
+
+cartClose.addEventListener("click", function () {
+    cartPanel.style.display = "none";
+});
+
+window.addEventListener("click", function (e) {
+    if (e.target === cartPanel) {
+        cartPanel.style.display = "none";
+    }
+});
+
+//liked
+document.addEventListener("DOMContentLoaded", function () {
+    const likedBtn = document.getElementById("likedToggleBtn");
+    const likedPanel = document.getElementById("likedPanel");
+    const likedClose = document.getElementById("likedPanelClose");
+
+    likedBtn.addEventListener("click", function () {
+        likedPanel.style.display = "block";
+    });
+
+    likedClose.addEventListener("click", function () {
+        likedPanel.style.display = "none";
+    });
+
+    window.addEventListener("click", function (event) {
+        if (event.target === likedPanel) {
+            likedPanel.style.display = "none";
+        }
+    });
+});
+
+
+//search
+
+document.getElementById("search-icon").addEventListener("click", function () {
+    document.getElementById("search-bar").classList.remove("hidden");
+});
+
+document.getElementById("close-search").addEventListener("click", function () {
+    document.getElementById("search-bar").classList.add("hidden");
+});
+
