@@ -70,39 +70,56 @@ document.querySelectorAll(".toggle-password").forEach(icon => {
 
 
 
-//price filter
 
-    const slider = document.getElementById('slider');
-    const minInput = document.getElementById('minPriceInput');
-    const maxInput = document.getElementById('maxPriceInput');
 
-    noUiSlider.create(slider, {
-    start: [9.99, 99.99],
-    connect: true,
-    step: 0.01,
-    range: {
-    'min': 0,
-    'max': 200
-},
-    format: {
-    to: value => parseFloat(value).toFixed(2),
-    from: value => parseFloat(value)
-}
+//cart
+const cartBtn = document.getElementById("cartToggleBtn");
+const cartPanel = document.getElementById("cartPanel");
+const cartClose = document.getElementById("cartPanelClose");
+
+cartBtn.addEventListener("click", function () {
+    cartPanel.style.display = "block";
 });
 
-    slider.noUiSlider.on('update', (values, handle) => {
-    if (handle === 0) {
-    minInput.value = values[0];
-} else {
-    maxInput.value = values[1];
-}
+cartClose.addEventListener("click", function () {
+    cartPanel.style.display = "none";
 });
 
-    minInput.addEventListener('change', function () {
-    slider.noUiSlider.set([this.value, null]);
+window.addEventListener("click", function (e) {
+    if (e.target === cartPanel) {
+        cartPanel.style.display = "none";
+    }
 });
 
-    maxInput.addEventListener('change', function () {
-    slider.noUiSlider.set([null, this.value]);
+//liked
+document.addEventListener("DOMContentLoaded", function () {
+    const likedBtn = document.getElementById("likedToggleBtn");
+    const likedPanel = document.getElementById("likedPanel");
+    const likedClose = document.getElementById("likedPanelClose");
+
+    likedBtn.addEventListener("click", function () {
+        likedPanel.style.display = "block";
+    });
+
+    likedClose.addEventListener("click", function () {
+        likedPanel.style.display = "none";
+    });
+
+    window.addEventListener("click", function (event) {
+        if (event.target === likedPanel) {
+            likedPanel.style.display = "none";
+        }
+    });
+});
+
+
+//search
+
+document.getElementById("search-icon").addEventListener("click", function () {
+    document.getElementById("search-bar").classList.remove("hidden");
+});
+
+document.getElementById("close-search").addEventListener("click", function () {
+    document.getElementById("search-bar").classList.add("hidden");
 });
 
