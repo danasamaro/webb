@@ -14,10 +14,10 @@
 <header class="header">
     <div class="logo">Peace Pieces Jewelry</div>
     <ul class="nav">
-        <li><a href="#" onclick="location.href='page1.html'">Home</a></li>
-        <li><a href="#">Shop</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">Page</a></li>
+        <li><a href="page1.html" >Home</a></li>
+        <li><a href="all.html">Shop</a></li>
+        <li><a href="#pro-of-page">Products</a></li>
+        <li><a href="page1.html#bottom-of-page" >Contact us</a></li>
     </ul>
     <div class="icons">
         <i class="fas fa-search"></i>
@@ -30,10 +30,13 @@
     <img src="images/onee.jpg">
 
 </div>
+<div id="pro-of-page"></div>
+
 <div class="container">
     <aside class="sidebar">
         <h2>Categories</h2>
         <ul>
+            <li><input type="radio" id="all" name="cat" onclick="location.href='all.html'"><label for="all">All</label></li>
             <li><input type="radio" id="bracelets" name="cat" onclick="location.href='Bracelet.html'"><label for="bracelets">bracelets</label></li>
             <li><input type="radio" id="Necklace" name="cat" onclick="location.href='necklace.html'"><label for="Necklace">Necklace</label></li>
             <li><input type="radio" id="Earrings" name="cat" onclick="location.href='earrings.html'"><label for="Earrings">Earrings</label></li>
@@ -52,44 +55,43 @@
     </aside>
 
     <section class="products" style="margin-right:23px">
-        <div class="product" onclick="showDetails('images/ear1.webp', '49.99$', 'Rose Petal Earrings', 'Elegant petal-shaped earrings that bring floral grace to your look.')">
+        <div class="product" onclick="showDetails('images/ear1.webp', '49.99$', 'Rose Petal Earrings')">
             <img src="images/ear1.webp" onmouseover="this.src='images/ear11.webp'" onmouseout="this.src='images/ear1.webp'">
             <h3>Rose Petal Earrings</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product" onclick="showDetails('images/ear2.webp', '49.99$', 'Classic Pearl Drops', 'Timeless pearl earrings for refined, everyday elegance.')">
+        <div class="product" onclick="showDetails('images/ear2.webp', '49.99$', 'Classic Pearl Drops')">
             <img src="images/ear2.webp" onmouseover="this.src='images/ear22.webp'" onmouseout="this.src='images/ear2.webp'">
             <h3>Classic Pearl Drops</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product" onclick="showDetails('images/ear3.webp', '49.99$', 'Shimmer Studs', 'Small sparkling studs that light up your ears with every turn.')">
+        <div class="product" onclick="showDetails('images/ear3.webp', '49.99$', 'Shimmer Studs')">
             <img src="images/ear3.webp" onmouseover="this.src='images/ear33.webp'" onmouseout="this.src='images/ear3.webp'">
             <h3>Shimmer Studs</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product" onclick="showDetails('images/ear4.webp', '49.99$', 'Golden Loop Hoops', 'Classic golden hoops that match any outfit, day or night.')">
+        <div class="product" onclick="showDetails('images/ear4.webp', '49.99$', 'Golden Loop Hoops')">
             <img src="images/ear4.webp" onmouseover="this.src='images/ear44.webp'" onmouseout="this.src='images/ear4.webp'">
             <h3>Golden Loop Hoops</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product" onclick="showDetails('images/ear5.webp', '49.99$', 'Elegance Tear Earrings', 'Drop earrings with a soft teardrop design for graceful movement.')">
+        <div class="product" onclick="showDetails('images/ear5.webp', '49.99$', 'Elegance Tear Earrings')">
             <img src="images/ear5.webp" onmouseover="this.src='images/ear55.webp'" onmouseout="this.src='images/ear5.webp'">
             <h3>Elegance Tear Earrings</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product" onclick="showDetails('images/ear6.webp', '49.99$', 'Crystal Bloom Studs', 'Flower-shaped studs with crystal details for a delicate sparkle.')">
+        <div class="product" onclick="showDetails('images/ear6.webp', '49.99$', 'Crystal Bloom Studs')">
             <img src="images/ear6.webp" onmouseover="this.src='images/ear66.webp'" onmouseout="this.src='images/ear6.webp'">
             <h3>Crystal Bloom Studs</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
     </section>
-
 
 
 

@@ -11,10 +11,10 @@
 <header class="header" id="accform">
     <div class="logo">Peace Pieces Jewelry</div>
     <ul class="nav">
-        <li><a href="#"onclick="location.href='page1.html'">Home</a></li>
-        <li><a href="#">Shop</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">Page</a></li>
+        <li><a href="page1.html">Home</a></li>
+        <li><a href="all.html">Shop</a></li>
+        <li><a href="#pro-of-page">Products</a></li>
+        <li><a href="page1.html#bottom-of-page" >Contact us</a></li>
     </ul>
 
     <div class="icons">
@@ -28,10 +28,13 @@
     <img src="images/onee.jpg">
 
 </div>
+<div id="pro-of-page"></div>
+
 <div class="container">
     <aside class="sidebar">
         <h2>Categories</h2>
         <ul>
+            <li><input type="radio" id="all" name="cat" onclick="location.href='all.html'"><label for="all">All</label></li>
             <li><input type="radio" id="bracelets" name="cat" onclick="location.href='Bracelet.html'"><label for="bracelets">bracelets</label></li>
             <li><input type="radio" id="Necklace" name="cat" onclick="location.href='necklace.html'"><label for="Necklace">Necklace</label></li>
             <li><input type="radio" id="Earrings" name="cat" onclick="location.href='earrings.html'"><label for="Earrings">Earrings</label></li>
