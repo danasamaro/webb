@@ -123,3 +123,14 @@ document.getElementById("close-search").addEventListener("click", function () {
     document.getElementById("search-bar").classList.add("hidden");
 });
 
+//show pro
+
+
+    function showDetails(imgSrc, price, name, description) {
+    localStorage.setItem("selectedImage", imgSrc);
+    localStorage.setItem("selectedPrice", price);
+    localStorage.setItem("selectedName", name);
+    localStorage.setItem("selectedDescription", description);
+    window.location.href = "bigPicc.html";
+}
+

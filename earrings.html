@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Earrings</title>
     <link rel="stylesheet" href="style1.css">
     <script>
 
@@ -11,82 +11,92 @@
 <body>
 
 
-</div>
 <header class="header">
     <div class="logo">Peace Pieces Jewelry</div>
     <ul class="nav">
-        <li><a href="#" onclick="location.href='page1.html'">Home</a></li>
-        <li><a href="#">Shop</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Page</a></li>
+        <li><a href="page1.html" >Home</a></li>
+        <li><a href="all.html">Shop</a></li>
+        <li><a href="#pro-of-page">Products</a></li>
+        <li><a href="page1.html#bottom-of-page" >Contact us</a></li>
     </ul>
     <div class="icons">
         <i class="fas fa-search"></i>
-        <i class="far fa-user"id="login"></i>
+        <i class="far fa-user"></i>
         <i class="far fa-heart"></i>
         <i class="fas fa-shopping-cart"></i>
     </div>
 </header>
 <div class="back">
-    <img src="image/background.jpg">
+    <img src="images/onee.jpg">
 
 </div>
+<div id="pro-of-page"></div>
+
 <div class="container">
     <aside class="sidebar">
-        <h2>Catogries</h2>
+        <h2>Categories</h2>
         <ul>
-            <li><input type="radio" id="bracelets" name="cat" onclick="location.href='Braceletdina.html'"><label for="bracelets">bracelets</label></li>
-            <li><input type="radio" id="Necklace"name="cat"onclick="location.href='neck.html'"><label for="Necklace">Necklace</label></li>
-            <li><input type="radio" id="Earrings"name="cat"onclick="location.href='earringDina.html'"><label for="Earrings">Earrings</label></li>
-            <li><input type="radio" id="Rings"name="cat"onclick="location.href='ringsDina.html'"><label for="Rings">Rings</label></li>
+            <li><input type="radio" id="all" name="cat" onclick="location.href='all.html'"><label for="all">All</label></li>
+            <li><input type="radio" id="bracelets" name="cat" onclick="location.href='Bracelet.html'"><label for="bracelets">bracelets</label></li>
+            <li><input type="radio" id="Necklace" name="cat" onclick="location.href='necklace.html'"><label for="Necklace">Necklace</label></li>
+            <li><input type="radio" id="Earrings" name="cat" onclick="location.href='earrings.html'"><label for="Earrings">Earrings</label></li>
+            <li><input type="radio" id="Rings" name="cat" onclick="location.href='rings.html'"><label for="Rings">Rings</label></li>
         </ul>
-        <h2>Price</h2>
-        <input type="range" min="39" max="300"value="100" class="price-ranger">
-        <p>Range:<span id="price-value">$100</span></p>
-        <h2>Size</h2>
-        <ul>
-            <li><input type="radio" id="Small"name="sizee1"><label for="Small">Small</label></li>
-            <li><input type="radio" id="Medium"name="sizee1"><label for="Medium">Medium</label></li>
-            <li><input type="radio" id="Large"name="sizee1"><label for="large">Large</label></li>
 
-        </ul>
+        <div class="price-range-container">
+            <label><strong>PRICE</strong></label>
+            <div id="slider"></div>
+            <div class="inputs">
+                <input type="number" id="minPriceInput" placeholder="Minimum" />
+                <span> - </span>
+                <input type="number" id="maxPriceInput" placeholder="Maximum" />
+            </div>
+        </div>
     </aside>
 
-    <section class="products">
-        <div class="product">
-            <img src="image/ear1.webp"onmouseover="this.src='image/ear11.webp'"onmouseout="this.src='image/ear1.webp'">
+    <section class="products" style="margin-right:23px">
+        <div class="product" onclick="showDetails('images/ear1.webp', '49.99$', 'Rose Petal Earrings')">
+            <img src="images/ear1.webp" onmouseover="this.src='images/ear11.webp'" onmouseout="this.src='images/ear1.webp'">
+            <h3>Rose Petal Earrings</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
-            <img src="image/ear2.webp"onmouseover="this.src='image/ear22.webp'"onmouseout="this.src='image/ear2.webp'">
-
+        <div class="product" onclick="showDetails('images/ear2.webp', '49.99$', 'Classic Pearl Drops')">
+            <img src="images/ear2.webp" onmouseover="this.src='images/ear22.webp'" onmouseout="this.src='images/ear2.webp'">
+            <h3>Classic Pearl Drops</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
-            <img src="image/ear3.webp"onmouseover="this.src='image/ear33.webp'"onmouseout="this.src='image/ear3.webp'">
+        <div class="product" onclick="showDetails('images/ear3.webp', '49.99$', 'Shimmer Studs')">
+            <img src="images/ear3.webp" onmouseover="this.src='images/ear33.webp'" onmouseout="this.src='images/ear3.webp'">
+            <h3>Shimmer Studs</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
-            <img src="image/ear4.webp"onmouseover="this.src='image/ear44.webp'"onmouseout="this.src='image/ear4.webp'">
+        <div class="product" onclick="showDetails('images/ear4.webp', '49.99$', 'Golden Loop Hoops')">
+            <img src="images/ear4.webp" onmouseover="this.src='images/ear44.webp'" onmouseout="this.src='images/ear4.webp'">
+            <h3>Golden Loop Hoops</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
-            <img src="image/ear5.webp"onmouseover="this.src='image/ear55.webp'"onmouseout="this.src='image/ear5.webp'">
+        <div class="product" onclick="showDetails('images/ear5.webp', '49.99$', 'Elegance Tear Earrings')">
+            <img src="images/ear5.webp" onmouseover="this.src='images/ear55.webp'" onmouseout="this.src='images/ear5.webp'">
+            <h3>Elegance Tear Earrings</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
-            <img src="image/ear6.webp"onmouseover="this.src='image/ear66.webp'"onmouseout="this.src='image/ear6.webp'">
+        <div class="product" onclick="showDetails('images/ear6.webp', '49.99$', 'Crystal Bloom Studs')">
+            <img src="images/ear6.webp" onmouseover="this.src='images/ear66.webp'" onmouseout="this.src='images/ear6.webp'">
+            <h3>Crystal Bloom Studs</h3>
             <p>49.99$</p>
             <button>Add to Cart</button>
         </div>
-
     </section>
+
+
+
+
+
 </div>
 <footer class="footer">
     <div class="footer-container">
@@ -112,6 +122,11 @@
         </div>
     </div>
 </footer>
+
+
+
+
+<script src="main.js"></script>
 
 </body>
 </html>

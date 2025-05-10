@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products</title>
+  <link rel="stylesheet" href="style1.css">
+  <script>
+
+  </script>
+</head>
+<body>
+
+
+<header class="header">
+  <div class="logo">Peace Pieces Jewelry</div>
+  <ul class="nav">
+    <li><a href="#" onclick="location.href='page1.html'">Home</a></li>
+    <li><a href="all.html">Shop</a></li>
+    <li><a href="#">Products</a></li>
+    <li><a href="#">Page</a></li>
+  </ul>
+  <div class="icons">
+    <i class="fas fa-search"></i>
+    <i class="far fa-user"></i>
+    <i class="far fa-heart"></i>
+    <i class="fas fa-shopping-cart"></i>
+  </div>
+</header>
+<div class="back">
+  <img src="images/onee.jpg">
+
+</div>
+<div class="container">
+  <aside class="sidebar">
+    <h2>Categories</h2>
+    <ul>
+      <li><input type="radio" id="all" name="cat" onclick="location.href='all.html'"><label for="all">All</label></li>
+      <li><input type="radio" id="bracelets" name="cat" onclick="location.href='Bracelet.html'"><label for="bracelets">bracelets</label></li>
+      <li><input type="radio" id="Necklace" name="cat" onclick="location.href='necklace.html'"><label for="Necklace">Necklace</label></li>
+      <li><input type="radio" id="Earrings" name="cat" onclick="location.href='earrings.html'"><label for="Earrings">Earrings</label></li>
+      <li><input type="radio" id="Rings" name="cat" onclick="location.href='rings.html'"><label for="Rings">Rings</label></li>
+    </ul>
+
+    <div class="price-range-container">
+      <label><strong>PRICE</strong></label>
+      <div id="slider"></div>
+      <div class="inputs">
+        <input type="number" id="minPriceInput" placeholder="Minimum" />
+        <span> - </span>
+        <input type="number" id="maxPriceInput" placeholder="Maximum" />
+      </div>
+    </div>
+  </aside>
+
+  <section class="products" style="margin-right:23px">
+    <div class="product" onclick="showDetails('images/ring6.webp', '49.99$', 'Twilight Shine Ring', 'A romantic ring with twilight-inspired tones and shimmering detail.')">
+      <img src="images/ring6.webp" onmouseover="this.src='images/ring66.webp'" onmouseout="this.src='images/ring6.webp'">
+      <h3>Twilight Shine Ring</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ear4.webp', '49.99$', 'Golden Loop Hoops', 'Classic golden hoops that match any outfit, day or night.')">
+      <img src="images/ear4.webp" onmouseover="this.src='images/ear44.webp'" onmouseout="this.src='images/ear4.webp'">
+      <h3>Golden Loop Hoops</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/bracelet2.webp', '34.99$', 'Minimal Charm Bracelet', 'A simple bracelet with subtle charm elements for daily wear.')">
+      <img src="images/bracelet2.webp">
+      <h3>Minimal Charm Bracelet</h3>
+      <p>34.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ne3.jpg', '49.99$', 'Diamond Charm Necklace', 'Dainty necklace with a diamond charm for a soft luxurious glow.')">
+      <img src="images/ne3.jpg">
+      <h3>Diamond Charm Necklace</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ear2.webp', '49.99$', 'Classic Pearl Drops', 'Timeless pearl earrings for refined, everyday elegance.')">
+      <img src="images/ear2.webp" onmouseover="this.src='images/ear22.webp'" onmouseout="this.src='images/ear2.webp'">
+      <h3>Classic Pearl Drops</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ne4.webp', '49.99$', 'Minimalist Silver Necklace', 'Clean and modern silver necklace with minimalist appeal.')">
+      <img src="images/ne4.webp">
+      <h3>Minimalist Silver Necklace</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ring5.webp', '150.99$', 'Diamond Halo Ring', 'A luxurious ring featuring a halo of diamonds for timeless beauty.')">
+      <img src="images/ring5.webp" onmouseover="this.src='images/ring55.webp'" onmouseout="this.src='images/ring5.webp'">
+      <h3>Diamond Halo Ring</h3>
+      <p>150.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ring1.webp', '59.99$', 'Royal Elegance Ring', 'An elegant gold ring with a royal touch, perfect for formal events.')">
+      <img src="images/ring1.webp" onmouseover="this.src='images/ring11.webp'" onmouseout="this.src='images/ring1.webp'">
+      <h3>Royal Elegance Ring</h3>
+      <p>59.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/bracelet1.webp', '39.99$', 'Golden Link Bracelet', 'Elegant gold links that add shine and sophistication to any outfit.')">
+      <img src="images/bracelet1.webp">
+      <h3>Golden Link Bracelet</h3>
+      <p>39.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ear6.webp', '49.99$', 'Crystal Bloom Studs', 'Flower-shaped studs with crystal details for a delicate sparkle.')">
+      <img src="images/ear6.webp" onmouseover="this.src='images/ear66.webp'" onmouseout="this.src='images/ear6.webp'">
+      <h3>Crystal Bloom Studs</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ring333.webp', '49.99$', 'Crystal Charm Ring', 'A delicate ring adorned with crystal charm for a subtle sparkle.')">
+      <img src="images/ring333.webp" onmouseover="this.src='images/ring33.webp'" onmouseout="this.src='images/ring333.webp'">
+      <h3>Crystal Charm Ring</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ear1.webp', '49.99$', 'Rose Petal Earrings', 'Elegant petal-shaped earrings that bring floral grace to your look.')">
+      <img src="images/ear1.webp" onmouseover="this.src='images/ear11.webp'" onmouseout="this.src='images/ear1.webp'">
+      <h3>Rose Petal Earrings</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ne1.webp', '49.99$', 'Elegant Pearl Necklace', 'A refined pearl necklace for a timeless and graceful appearance.')">
+      <img src="images/ne1.webp">
+      <h3>Elegant Pearl Necklace</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/bracelet3.webp', '44.99$', 'Silver Twist Bracelet', 'Twisted silver strands offering a sleek modern style.')">
+      <img src="images/bracelet3.webp">
+      <h3>Silver Twist Bracelet</h3>
+      <p>44.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ear5.webp', '49.99$', 'Elegance Tear Earrings', 'Drop earrings with a soft teardrop design for graceful movement.')">
+      <img src="images/ear5.webp" onmouseover="this.src='images/ear55.webp'" onmouseout="this.src='images/ear5.webp'">
+      <h3>Elegance Tear Earrings</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ring2.webp', '49.99$', 'Moonlight Spark Ring', 'A shiny silver ring that sparkles like moonlight, simple yet classy.')">
+      <img src="images/ring2.webp" onmouseover="this.src='images/img.png'" onmouseout="this.src='images/ring2.webp'">
+      <h3>Moonlight Spark Ring</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ear3.webp', '49.99$', 'Shimmer Studs', 'Small sparkling studs that light up your ears with every turn.')">
+      <img src="images/ear3.webp" onmouseover="this.src='images/ear33.webp'" onmouseout="this.src='images/ear3.webp'">
+      <h3>Shimmer Studs</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ne2.webp', '49.99$', 'Classic Gold Necklace', 'Sleek gold necklace perfect for formal or casual wear.')">
+      <img src="images/ne2.webp">
+      <h3>Classic Gold Necklace</h3>
+      <p>49.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/ring4.webp', '100.99$', 'Golden Crown Ring', 'A bold statement ring with a regal design, ideal for special nights.')">
+      <img src="images/ring4.webp" onmouseover="this.src='images/ring44.webp'" onmouseout="this.src='images/ring4.webp'">
+      <h3>Golden Crown Ring</h3>
+      <p>100.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product" onclick="showDetails('images/bracelet4.webp', '29.99$', 'Beaded Boho Bracelet', 'Colorful beads and boho patterns perfect for casual looks.')">
+      <img src="images/bracelet4.webp">
+      <h3>Beaded Boho Bracelet</h3>
+      <p>29.99$</p>
+      <button>Add to Cart</button>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </section>
+
+
+
+
+
+
+</div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-item">
+
+      <h4>Free Shipping</h4>
+      <p>You will love at great low prices</p>
+    </div>
+    <div class="footer-item">
+
+      <h4>Flexible Payment</h4>
+      <p>Pay with Multiple Credit Cards</p>
+    </div>
+    <div class="footer-item">
+
+      <h4>14 Day Returns</h4>
+      <p>Within 30 days for an exchange.</p>
+    </div>
+    <div class="footer-item">
+
+      <h4>Premium Support</h4>
+      <p>Outstanding premium support</p>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="main.js"></script>
+
+</body>
+</html>

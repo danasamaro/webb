@@ -2,21 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Bracelets</title>
     <link rel="stylesheet" href="style1.css">
 </head>
 <body>
 
 
-
 <header class="header">
     <div class="logo">Peace Pieces Jewelry</div>
     <ul class="nav">
-        <li><a href="#" onclick="location.href='page1.html'">Home</a></li>
-        <li><a href="#">Shop</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Page</a></li>
+        <li><a href="page1.html" >Home</a></li>
+        <li><a href="all.html">Shop</a></li>
+        <li><a href="#pro-of-page">Products</a></li>
+        <li><a href="page1.html#bottom-of-page" >Contact us</a></li>
     </ul>
     <div class="icons">
         <i class="fas fa-search"></i>
@@ -26,64 +24,60 @@
     </div>
 </header>
 <div class="back">
-    <img src="image/background.jpg">
+    <img src="images/onee.jpg">
 
 </div>
+<div id="pro-of-page"></div>
+
 <div class="container">
     <aside class="sidebar">
-        <h2>Catogries</h2>
+        <h2>Categories</h2>
         <ul>
-            <li><input type="radio" id="bracelets" name="cat" onclick="location.href='Braceletdina.html'"><label for="bracelets">bracelets</label></li>
-            <li><input type="radio" id="Necklace"name="cat"onclick="location.href='neck.html'"><label for="Necklace">Necklace</label></li>
-            <li><input type="radio" id="Earrings"name="cat"onclick="location.href='earringDina.html'"><label for="Earrings">Earrings</label></li>
-            <li><input type="radio" id="Rings"name="cat"onclick="location.href='ringsDina.html'"><label for="Rings">Rings</label></li>
+            <li><input type="radio" id="all" name="cat" onclick="location.href='all.html'"><label for="all">All</label></li>
+            <li><input type="radio" id="bracelets" name="cat" onclick="location.href='Bracelet.html'"><label for="bracelets">bracelets</label></li>
+            <li><input type="radio" id="Necklace" name="cat" onclick="location.href='necklace.html'"><label for="Necklace">Necklace</label></li>
+            <li><input type="radio" id="Earrings" name="cat" onclick="location.href='earrings.html'"><label for="Earrings">Earrings</label></li>
+            <li><input type="radio" id="Rings" name="cat" onclick="location.href='rings.html'"><label for="Rings">Rings</label></li>
         </ul>
-        <h2>Price</h2>
-        <input type="range" min="39" max="300"value="100" class="price-ranger">
-        <p>Range:<span id="price-value">$100</span></p>
-        <h2>Size</h2>
-        <ul>
-            <li><input type="radio" id="Small"name="sizee2"><label for="Small">Small</label></li>
-            <li><input type="radio" id="Medium"name="sizee2"><label for="Medium">Medium</label></li>
-            <li><input type="radio" id="Large"name="sizee2"><label for="large">Large</label></li>
 
-        </ul>
+        <div class="price-range-container">
+            <label><strong>PRICE</strong></label>
+            <div id="slider"></div>
+            <div class="inputs">
+                <input type="number" id="minPriceInput" placeholder="Minimum" />
+                <span> - </span>
+                <input type="number" id="maxPriceInput" placeholder="Maximum" />
+            </div>
+        </div>
     </aside>
 
-    <section class="products">
-        <div class="product">
-            <img src="image/bra1.webp"onmouseover="this.src='image/bra11.webp'"onmouseout="this.src='image/bra1.webp'">
-            <p>49.99$</p>
+    <section class="products" style="margin-right:23px">
+        <div class="product" onclick="showDetails('images/bracelet1.webp', '39.99$', 'Golden Link Bracelet', 'Elegant gold links that add shine and sophistication to any outfit.')">
+            <img src="images/bracelet1.webp">
+            <h3>Golden Link Bracelet</h3>
+            <p>39.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
-            <img src="image/bra20.webp"onmouseover="this.src='image/bra2020.webp'"onmouseout="this.src='image/bra20.webp'">
-
-            <p>49.99$</p>
+        <div class="product" onclick="showDetails('images/bracelet2.webp', '34.99$', 'Minimal Charm Bracelet', 'A simple bracelet with subtle charm elements for daily wear.')">
+            <img src="images/bracelet2.webp">
+            <h3>Minimal Charm Bracelet</h3>
+            <p>34.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
-            <img src="image/bra3.webp"onmouseover="this.src='image/bra33.webp'"onmouseout="this.src='image/bra3.webp'">
-            <p>49.99$</p>
+        <div class="product" onclick="showDetails('images/bracelet3.webp', '44.99$', 'Silver Twist Bracelet', 'Twisted silver strands offering a sleek modern style.')">
+            <img src="images/bracelet3.webp">
+            <h3>Silver Twist Bracelet</h3>
+            <p>44.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
-            <img src="image/bra40.webp"onmouseover="this.src='image/bra4040.webp'"onmouseout="this.src='image/bra40.webp'">
-            <p>49.99$</p>
+        <div class="product" onclick="showDetails('images/bracelet4.webp', '29.99$', 'Beaded Boho Bracelet', 'Colorful beads and boho patterns perfect for casual looks.')">
+            <img src="images/bracelet4.webp">
+            <h3>Beaded Boho Bracelet</h3>
+            <p>29.99$</p>
             <button>Add to Cart</button>
         </div>
-        <div class="product">
-            <img src="image/bra5.webp"onmouseover="this.src='image/bra55.webp'"onmouseout="this.src='image/bra5.webp'">
-            <p>49.99$</p>
-            <button>Add to Cart</button>
-        </div>
-        <div class="product">
-            <img src="image/bra6.webp"onmouseover="this.src='image/bra66.webp'"onmouseout="this.src='image/bra6.webp'">
-            <p>49.99$</p>
-            <button>Add to Cart</button>
-        </div>
-
     </section>
+
 </div>
 <footer class="footer">
     <div class="footer-container">
@@ -109,6 +103,10 @@
         </div>
     </div>
 </footer>
+
+
+
+<script src="main.js"></script>
 
 </body>
 </html>
