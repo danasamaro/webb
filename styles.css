@@ -640,3 +640,38 @@ body {
 
 .menu a:hover {
     color: #d4a373;}
+
+
+
+
+
+
+
+
+
+.cart-panel-backdrop {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: -3px 0 10px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 2000;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.cart-panel-close {
+    cursor: pointer;
+    font-size: 30px;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.cart-item {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}

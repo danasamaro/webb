@@ -10,7 +10,7 @@
             qty = Math.max(1, qty + change);
             qtyInput.value = qty;
         }
-        function setProductDetials(){
+        function setProductDetails(){
             const title=document.getElementById('productTitle').textContent;
             const price=document.getElementById('productPrice').textContent;
             document.getElementById('productInput').value=title;
@@ -41,6 +41,9 @@
                 document.querySelector(".description").innerText = description;
             }
         };
+
+
+
     </script>
 
 
@@ -235,7 +238,6 @@
         <ul class="nav">
             <li><a href="page1.html" >Home</a></li>
             <li><a href="all.html">Shop</a></li>
-            <li><a href="#">Products</a></li>
             <li><a href="page1.html#bottom-of-page" >Contact us</a></li>
         </ul>
         <div class="icons">
@@ -268,12 +270,10 @@
         </div>
 
         <div class="actions">
-            <button>Add to Cart</button>
-            <form action="buyNoww.html" method="get" onsubmit="return setProductDetails()">
+            <button  >Add to Cart</button>
                 <input type="hidden" name="product" id="productInput">
                 <input type="hidden" name="price" id="priceInput">
-                <button  type="submit">Buy Now</button>
-            </form>
+                <button type="submit" onclick="location.href='buyNow.html'">Buy Now</button>
         </div>
 
         <div class="extra-buttons">

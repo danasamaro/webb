@@ -73,6 +73,7 @@ document.querySelectorAll(".toggle-password").forEach(icon => {
 
 
 //cart
+
 const cartBtn = document.getElementById("cartToggleBtn");
 const cartPanel = document.getElementById("cartPanel");
 const cartClose = document.getElementById("cartPanelClose");
@@ -133,4 +134,103 @@ document.getElementById("close-search").addEventListener("click", function () {
     localStorage.setItem("selectedDescription", description);
     window.location.href = "bigPicc.html";
 }
+
+
+
+
+
+///////////
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const products = [
+        "Twilight Shine Ring",
+        "Golden Loop Hoops",
+        "Minimal Charm Bracelet",
+        "Diamond Charm Necklace",
+        "Classic Pearl Drops",
+        "Minimalist Silver Necklace",
+        "Diamond Halo Ring",
+        "Royal Elegance Ring",
+        "Golden Link Bracelet",
+        "Crystal Bloom Studs",
+        "Crystal Charm Ring",
+        "Rose Petal Earrings",
+        "Elegant Pearl Necklace",
+        "Silver Twist Bracelet",
+        "Elegance Tear Earrings",
+        "Moonlight Spark Ring",
+        "Shimmer Studs",
+        "Classic Gold Necklace",
+        "Golden Crown Ring",
+        "Beaded Boho Bracelet"
+    ];
+
+    const searchBar = document.getElementById("search-bar");
+    const searchInput = searchBar.querySelector(".search-input");
+    const suggestionsBox = searchBar.querySelector("#suggestions");
+    const closeBtn = document.getElementById("close-search");
+
+    // لو حابب تظهر الـ search-bar بطريقة معينة، شيل 'hidden' من الكلاس
+    // مثلاً: searchBar.classList.remove('hidden');
+
+    // البحث أثناء الكتابة
+    searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLowerCase();
+        suggestionsBox.innerHTML = "";
+
+        if (!query) {
+            suggestionsBox.style.display = "none";
+            return;
+        }
+
+        const filtered = products.filter(name => name.toLowerCase().includes(query));
+
+        if (filtered.length) {
+            filtered.forEach(name => {
+                const div = document.createElement("div");
+                div.textContent = name;
+                div.style.padding = "10px";
+                div.style.cursor = "pointer";
+
+                div.addEventListener("click", () => {
+
+                    const urlName = encodeURIComponent(name.toLowerCase().replace(/\s+/g, "-"));
+                    window.location.href = `bigPicc.html?product=${urlName}`;
+                });
+
+                div.addEventListener("mouseover", () => {
+                    div.style.backgroundColor = "#eee";
+                });
+
+                div.addEventListener("mouseout", () => {
+                    div.style.backgroundColor = "white";
+                });
+
+                suggestionsBox.appendChild(div);
+            });
+            suggestionsBox.style.display = "block";
+        } else {
+            suggestionsBox.style.display = "none";
+        }
+    });
+
+    // زر الإغلاق يخفي الـ search bar
+    closeBtn.addEventListener("click", () => {
+        searchBar.classList.add("hidden");
+        suggestionsBox.style.display = "none";
+        searchInput.value = "";
+    });
+
+    // لو بدك تعرض الـ search bar من زر، لازم تضيف كود له (مثلاً زر البحث يزيل 'hidden')
+});
+
+
+
 

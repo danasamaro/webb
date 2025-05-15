@@ -16,6 +16,8 @@
       left: 0;
       z-index: 1000;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      font-family: 'Playfair Display', serif;
+
     }
     .logo {
       font-size: 24px;
@@ -146,16 +148,13 @@
 <header class="header"id="accform">
   <div class="logo">Peace Pieces Jewelry</div>
   <ul class="nav">
-    <li><a href="#" onclick="viewpage(this)">Home</a></li>
-    <li><a href="#">Shop</a></li>
-    <li><a href="#">Products</a></li>
-    <li><a href="#" onclick="location.href='blog.html'">Blog</a></li>
-    <li><a href="#">Page</a></li>
+    <li><a href="page1.html" >Home</a></li>
+    <li><a href="all.html">Shop</a></li>
+    <li><a href="page1.html#bottom-of-page" >Contact us</a></li>
   </ul>
-
   <div class="icons">
     <i class="fas fa-search"></i>
-    <i class="far fa-user"id="login"></i>
+    <i class="far fa-user" id="login"></i>
     <i class="far fa-heart"></i>
     <i class="fas fa-shopping-cart"></i>
   </div>
@@ -164,7 +163,7 @@
   <!-- Billing Form -->
   <div class="form-container">
     <h2>Billing Details</h2>
-    <form action="saveOrder.php" method="POST">
+    <form action="submit_form.php" method="POST">
       <div class="form-group">
         <label>First Name *</label>
         <input type="text" name="first_name" required>
@@ -199,6 +198,7 @@
         <label>Email Address *</label>
         <input type="email" name="email" required>
       </div>
+      <input type="submit" value="Place Order" width="1000px">
 
 
     </form>
@@ -232,7 +232,6 @@
       <span>$360.00</span><br>
 
     </div>
-    <input type="submit" value="Place Order" width="1000px">
   </div>
 </div>
 
