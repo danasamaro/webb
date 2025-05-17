@@ -17,7 +17,7 @@ plusBtn1.onclick = () => {
 
 
 
-
+/*
 
 // فتح نافذة تسجيل الدخول عند الضغط على الأيقونة
 document.getElementById("openSignup").addEventListener("click", function () {
@@ -65,7 +65,7 @@ document.querySelectorAll(".toggle-password").forEach(icon => {
         input.type = input.type === "password" ? "text" : "password";
     });
 });
-
+*/
 
 
 
@@ -347,5 +347,9 @@ document.addEventListener("DOMContentLoaded", () => {
         searchInput.value = "";
     });
 });
+
+
+
+///
 
 

@@ -5,11 +5,13 @@
     <title>Peace Pieces Jewelry</title>
     <script>
         function adjustQty(change) {
-            const qtyInput = document.getElementById('quantity');
-            let qty = parseInt(qtyInput.value);
+            const qtySpan = document.getElementById('quantity');
+            let qty = parseInt(qtySpan.innerText);
             qty = Math.max(1, qty + change);
-            qtyInput.value = qty;
+            qtySpan.innerText = qty;
+            localStorage.setItem('selectedQuantity', qty);
         }
+
 
 
         window.onload = function() {
@@ -249,6 +251,40 @@
             transform: scale(1.2);
         }
 
+
+        .custom-qty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 120px;
+            height: 40px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #fff;
+            gap: 20px;
+        }
+
+        .custom-qty button {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 0 10px;
+            color: #333;
+            transition: color 0.2s ease;
+        }
+
+        .custom-qty button:hover {
+            color: #d4a373;
+        }
+
+        .custom-qty span {
+            min-width: 20px;
+            text-align: center;
+        }
+
     </style>
 </head>
 <body>
@@ -283,14 +319,15 @@
         <div class="viewers">Available now !</div>
         <p class="description" id="description">description</p>
 
-        <div class="qty">
-            <button onclick="adjustQty(-1)">-</button>
-            <input type="number" id="quantity" value="1" min="1">
+        <div class="custom-qty">
+            <button onclick="adjustQty(-1)">−</button>
+            <span id="quantity">1</span>
             <button onclick="adjustQty(1)">+</button>
         </div>
 
+
         <div class="actions">
-            <button  >Add to Cart</button>
+            <button  id="addToCartBtn" >Add to Cart</button>
                 <input type="hidden" name="product" id="productInput">
                 <input type="hidden" name="price" id="priceInput">
                 <button type="submit" onclick="location.href='buyNow.html'">Buy Now</button>
