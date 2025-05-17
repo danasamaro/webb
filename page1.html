@@ -38,7 +38,7 @@
     <div class="icons">
         <i class="fas fa-search" id="search-icon"></i>
         <i class="far fa-user" onclick="location.href='buyNow.html'"></i>
-        <i class="far fa-heart" id="likedToggleBtn"></i>
+        <i class="fa-regular fa-heart" id="likedToggleBtn" title="Open Wishlist" ></i>
         <i class="fas fa-shopping-cart" id="cartToggleBtn"></i>
     </div>
 </header>
@@ -210,22 +210,25 @@
     <div class="cart-panel-box">
         <span id="cartPanelClose" class="cart-panel-close">&times;</span>
         <h2>🛒 Shopping Cart</h2>
-        <div id="cartItemsContainer"></div>
-        <p id="emptyCartMessage">Your cart is currently empty.</p>
-        <button class="cart-panel-button" onclick="location.href='all.html'">SHOP ALL PRODUCTS</button>
+
+        <div id="cartItemsWrapper">
+            <div id="cartItemsContainer"></div>
+            <p id="emptyCartMessage">Your cart is currently empty.</p>
+        </div>
+
+        <div class="cart-panel-buttons">
+            <button class="cart-panel-button" onclick="location.href='all.html'">SHOP ALL PRODUCTS</button>
+            <button class="cart-panel-button" onclick="location.href='buyNow.html'">CHECKOUT</button>
+        </div>
     </div>
 </div>
 
 
-
-
-<div id="likedPanel" class="liked-panel-backdrop">
-    <div class="liked-panel-box">
-        <span id="likedPanelClose" class="liked-panel-close">&times;</span>
-        <h2>Wishlist♡</h2>
-        <p>You haven't liked any products yet.</p>
-        <button class="liked-panel-button">SHOP PRODUCTS</button>
-    </div>
+<div id="likedPanel" class="cart-panel-backdrop" style="display:none; position:fixed; top:0; right:0; width:350px; height:100vh; background:#fff; box-shadow:-3px 0 5px rgba(0,0,0,0.2); overflow-y:auto; z-index:10000; padding:20px;">
+    <span id="likedPanelClose" style="cursor:pointer; font-size:28px; font-weight:bold; position:absolute; top:10px; left:15px;">&times;</span>
+    <h2>Wishlist</h2>
+    <div id="likedItemsContainer"></div>
+    <p id="emptyLikedMessage" style="margin-top:50%; text-align:center;">No items in wishlist.</p>
 </div>
 
 

@@ -444,18 +444,6 @@ body {
 
 
 
-
-.cart-panel-backdrop {
-    display: none;
-    position: fixed;
-    z-index: 2000;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0,0,0,0.5);
-}
-
 .cart-panel-box {
     background: white;
     width: 350px;
@@ -466,6 +454,57 @@ body {
     padding: 30px;
     box-shadow: -2px 0 10px rgba(0,0,0,0.3);
     animation: slideIn 0.3s forwards;
+
+    /* جديد */
+    display: flex;
+    flex-direction: column;
+}
+#cartItemsWrapper {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.cart-panel-button {
+    margin-top: 5px;
+    padding: 12px 20px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+.cart-panel-button:hover{
+    background-color: rgba(0,0,0,0.8);
+
+}
+@keyframes slideIn {
+    from { right: -400px; }
+    to { right: 0; }
+}
+
+.cart-panel-backdrop {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.cart-panel-box {
+    background: #f8f8f8;
+    width: 350px;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    right: 0;
+    padding: 30px;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
 }
 
 .cart-panel-close {
@@ -477,67 +516,14 @@ body {
     color: #333;
 }
 
-.cart-panel-button {
-    margin-top: 30px;
-    padding: 12px 20px;
-    background: black;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-    font-family: Arial, sans-serif;
+#likedItemsWrapper {
+    margin-top: 20px;
+}
+.cart-item-box {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
 }
 
-@keyframes slideIn {
-    from { right: -400px; }
-    to { right: 0; }
-}
-
-
-
-
-.liked-panel-backdrop {
-    display: none;
-    position: fixed;
-    z-index: 1999;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.4);
-}
-
-.liked-panel-box {
-    background: white;
-    width: 350px;
-    height: 100%;
-    position: fixed;
-    top: 0;
-    right: 0;
-    padding: 30px;
-    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
-    animation: slideInLiked 0.3s forwards;
-}
-
-.liked-panel-close {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 24px;
-    cursor: pointer;
-    color: #333;
-}
-
-.liked-panel-button {
-    margin-top: 30px;
-    padding: 12px 20px;
-    background: black;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-    font-family: Arial, sans-serif;
-}
 
 @keyframes slideInLiked {
     from { right: -400px; }
@@ -674,4 +660,56 @@ body {
 .cart-item {
     border-bottom: 1px solid #ccc;
     padding-bottom: 10px;
+}
+
+
+
+.cart-item-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.cart-item-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-item-name {
+    font-weight: bold;
+    font-size: 16px;
+    margin: 0;
+}
+
+.cart-item-qty,
+.cart-item-price {
+    font-size: 14px;
+    color: #555;
+    margin: 3px 0;
+}
+
+
+.remove-btn {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    color: #d33;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.remove-btn:hover {
+    color: #b00;
 }

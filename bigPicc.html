@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Peace Pieces Jewelry</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
     <script>
         function adjustQty(change) {
             const qtySpan = document.getElementById('quantity');
@@ -12,34 +14,55 @@
             localStorage.setItem('selectedQuantity', qty);
         }
 
-
-
-        window.onload = function() {
+        window.onload = function () {
+            // عرض بيانات المنتج
             const imageSrc = localStorage.getItem("selectedImage");
             const price = localStorage.getItem("selectedPrice");
             const name = localStorage.getItem("selectedName");
             const description = localStorage.getItem("selectedDescription");
 
-            if (imageSrc) {
-                document.getElementById("productImage").src = imageSrc;
-            }
+            if (imageSrc) document.getElementById("productImage").src = imageSrc;
+            if (price) document.getElementById("productPrice").innerText = "$" + price;
+            if (name) document.getElementById("productName").innerText = name;
+            if (description) document.querySelector(".description").innerText = description;
 
-            if (price) {
-                document.getElementById("productPrice").innerText = "$" + price;
-            }
+            // كود زر Add to Cart بعد تحميل العناصر
+            document.getElementById("addToCartBtn").addEventListener("click", function () {
+                const qty = parseInt(document.getElementById("quantity").innerText || "1");
+                const name = document.getElementById("productName").innerText;
+                const price = document.getElementById("productPrice").innerText.replace('$', '');
+                const image = document.getElementById("productImage").src;
 
-            if (name) {
-                document.getElementById("productName").innerText = name;
-            }
+                const product = {
+                    name,
+                    price,
+                    qty,
+                    image
+                };
 
-            if (description) {
-                document.querySelector(".description").innerText = description;
-            }
-        };
+                // جلب المنتجات السابقة (أو مصفوفة فاضية)
+                let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+                // إذا المنتج موجود بالفعل (بنفس الاسم)، زيد الكمية
+                const existing = cartItems.find(item => item.name === name);
+                if (existing) {
+                    existing.qty += qty;
+                } else {
+                    cartItems.push(product);
+                }
+
+                // حفظ المنتجات
+                localStorage.setItem("cartItems", JSON.stringify(cartItems));
+
+                // الرجوع للصفحة الرئيسية لعرض السلة
+                window.location.href = "page1.html";
+            });
+        }
 
 
 
     </script>
+
 
 
 
@@ -240,6 +263,10 @@
             cursor: zoom-in;
         }
 
+        .bttn:hover{
+            background-color: rgba(0,0,0,0.8);
+        }
+
         .image-section img {
             width: 100%;
             height: 100%;
@@ -297,10 +324,10 @@
             <li><a href="page1.html#bottom-of-page" >Contact us</a></li>
         </ul>
         <div class="icons">
-            <i class="fas fa-search"></i>
-            <i class="far fa-user" id="login"></i>
-            <i class="far fa-heart"></i>
-            <i class="fas fa-shopping-cart"></i>
+            <i ></i>
+            <i ></i>
+            <i ></i>
+            <i ></i>
         </div>
     </header>
 </div>
@@ -327,24 +354,21 @@
 
 
         <div class="actions">
-            <button  id="addToCartBtn" >Add to Cart</button>
+            <button class="bttn" id="addToCartBtn">Add to Cart</button>
                 <input type="hidden" name="product" id="productInput">
                 <input type="hidden" name="price" id="priceInput">
-                <button type="submit" onclick="location.href='buyNow.html'">Buy Now</button>
+                <button  class="bttn" type="submit" onclick="location.href='buyNow.html'">Buy Now</button>
         </div>
 
         <div class="extra-buttons">
-            <i class="fa-regular fa-heart" title="Add to Wishlist"></i>
-            <i class="fa-solid fa-code-compare" title="Compare"></i>
+            <i class="fa-regular fa-heart" title="Add to Wishlist" onclick="addToLiked()"></i>
             <i class="fa-solid fa-share-nodes" title="Share"></i>
         </div>
 
         <div class="payment-icons">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Apple_Pay_logo.svg" alt="Apple Pay">
             <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
             <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg" alt="Amex">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Stripe_Logo%2C_revised_2016.svg" alt="Stripe">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Clearpay-logo.png" alt="Clearpay">
+
         </div>
 
         <div class="shipping-note">

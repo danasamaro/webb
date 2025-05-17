@@ -352,4 +352,154 @@ document.addEventListener("DOMContentLoaded", () => {
 
 ///
 
+function loadCartItem() {
+    const container = document.getElementById("cartItemsContainer");
+    const emptyMessage = document.getElementById("emptyCartMessage");
 
+    const cartData = localStorage.getItem("cartItem");
+    if (cartData) {
+        const { name, price, qty, image } = JSON.parse(cartData);
+        container.innerHTML = `
+            <div class="cart-item-box">
+                <img src="${image}" alt="${name}" class="cart-item-image">
+                <div class="cart-item-details">
+                    <p class="cart-item-name">${name}</p>
+                    <p class="cart-item-qty">Quantity: ${qty}</p>
+                    <p class="cart-item-price">Price: $${price}</p>
+                </div>
+            </div>
+        `;
+        emptyMessage.style.display = "none";
+    } else {
+        container.innerHTML = "";
+        emptyMessage.style.display = "block";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const cartBtn = document.getElementById("cartToggleBtn");
+    const cartPanel = document.getElementById("cartPanel");
+
+    if (cartBtn && cartPanel) {
+        cartBtn.addEventListener("click", function () {
+            cartPanel.style.display = "block";
+            loadCartItem();
+        });
+    }
+});
+
+
+function loadCartItem() {
+    const container = document.getElementById("cartItemsContainer");
+    const emptyMessage = document.getElementById("emptyCartMessage");
+
+    const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+    if (cartItems.length === 0) {
+        container.innerHTML = "";
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+    container.innerHTML = "";
+
+    cartItems.forEach((item, index) => {
+        const itemBox = document.createElement("div");
+        itemBox.classList.add("cart-item-box");
+
+        itemBox.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+            <div class="cart-item-details">
+                <p class="cart-item-name">${item.name}</p>
+                <p class="cart-item-qty">Quantity: ${item.qty}</p>
+                <p class="cart-item-price">Price: $${item.price}</p>
+                <button class="remove-btn" data-index="${index}">Remove</button>
+            </div>
+        `;
+
+        container.appendChild(itemBox);
+    });
+
+    // تفعيل أزرار الحذف
+    document.querySelectorAll(".remove-btn").forEach(button => {
+        button.addEventListener("click", function () {
+            const index = this.getAttribute("data-index");
+            cartItems.splice(index, 1); // حذف العنصر من المصفوفة
+            localStorage.setItem("cartItems", JSON.stringify(cartItems));
+            loadCartItem(); // إعادة تحميل السلة
+        });
+    });
+}
+//liked
+
+
+// فتح وإغلاق لوحة المفضلة
+document.getElementById("likedToggleBtn").addEventListener("click", function () {
+    document.getElementById("likedPanel").style.display = "block";
+    loadLikedItems();
+});
+document.getElementById("likedPanelClose").addEventListener("click", function () {
+    document.getElementById("likedPanel").style.display = "none";
+});
+
+// تحميل وعرض عناصر المفضلة من localStorage
+function loadLikedItems() {
+    const container = document.getElementById("likedItemsContainer");
+    const emptyMessage = document.getElementById("emptyLikedMessage");
+
+    let likedItems = JSON.parse(localStorage.getItem("likedItems")) || [];
+
+    if (likedItems.length === 0) {
+        container.innerHTML = "";
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+    container.innerHTML = "";
+
+    likedItems.forEach((item, index) => {
+        const itemBox = document.createElement("div");
+        itemBox.classList.add("cart-item-box");
+        itemBox.style.display = "flex";
+        itemBox.style.alignItems = "center";
+        itemBox.style.marginBottom = "15px";
+
+        itemBox.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" style="width:60px; height:60px; object-fit:cover; margin-right:15px; border-radius:5px;">
+            <div style="flex:1;">
+                <p style="margin:0; font-weight:bold;">${item.name}</p>
+            </div>
+            <button class="remove-btn" data-index="${index}" style="color:#e74c3c; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">Remove</button>
+        `;
+
+        container.appendChild(itemBox);
+    });
+
+    // تفعيل أزرار الحذف
+    document.querySelectorAll(".remove-liked-btn").forEach(button => {
+        button.addEventListener("click", function () {
+            const index = this.getAttribute("data-index");
+            likedItems.splice(index, 1);
+            localStorage.setItem("likedItems", JSON.stringify(likedItems));
+            loadLikedItems();
+        });
+    });
+}
+
+// يجب أن تستدعيها عند الضغط على أيقونة القلب للمنتج
+function addToLiked() {
+    const name = document.getElementById("productName").innerText;
+    const image = document.getElementById("productImage").src;
+
+    let likedItems = JSON.parse(localStorage.getItem("likedItems")) || [];
+
+    if (!likedItems.some(item => item.name === name)) {
+        likedItems.push({ name, image });
+        localStorage.setItem("likedItems", JSON.stringify(likedItems));
+        alert("Added to wishlist!");
+    } else {
+        alert("This item is already in your wishlist.");
+    }
+}
