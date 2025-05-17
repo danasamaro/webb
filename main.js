@@ -144,7 +144,7 @@ document.getElementById("close-search").addEventListener("click", function () {
 
 
 
-
+//search
 document.addEventListener("DOMContentLoaded", () => {
     const products = [
         "Twilight Shine Ring",
@@ -347,3 +347,5 @@ document.addEventListener("DOMContentLoaded", () => {
         searchInput.value = "";
     });
 });
+
+

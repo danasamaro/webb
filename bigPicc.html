@@ -10,14 +10,7 @@
             qty = Math.max(1, qty + change);
             qtyInput.value = qty;
         }
-        function setProductDetails(){
-            const title=document.getElementById('productTitle').textContent;
-            const price=document.getElementById('productPrice').textContent;
-            document.getElementById('productInput').value=title;
-            document.getElementById("priceInput").value = price;
-            return true;
 
-        }
 
         window.onload = function() {
             const imageSrc = localStorage.getItem("selectedImage");
@@ -229,6 +222,33 @@
             font-size: 14px;
             color: #333;
         }
+
+
+
+        .image-section {
+            position: relative;
+            left: 25px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            width: 700px;
+            height: 700px;
+            cursor: zoom-in;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .image-section:hover img {
+            transform: scale(1.2);
+        }
+
     </style>
 </head>
 <body>
