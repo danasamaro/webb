@@ -506,3 +506,24 @@ function addToLiked() {
 
 
 
+//price filtering
+function filterByPrice() {
+    const minInput = document.getElementById("minPriceInput").value;
+    const maxInput = document.getElementById("maxPriceInput").value;
+
+    const min = minInput ? parseFloat(minInput) : 0;
+    const max = maxInput ? parseFloat(maxInput) : Infinity;
+
+    const products = document.querySelectorAll(".product");
+
+    products.forEach(product => {
+        const priceText = product.querySelector("p").innerText.trim(); // e.g., "49.99$"
+        const numericPrice = parseFloat(priceText.replace(/[^\d.]/g, "")); // remove "$"
+
+        if (numericPrice >= min && numericPrice <= max) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
