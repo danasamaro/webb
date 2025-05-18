@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Checkout</title>
+
   <style>
     .header {
       display: flex;
@@ -205,35 +206,26 @@
   </div>
 
   <!-- Product Summary Box -->
-  <div class="summary-box">
+  <div class="summary-box" id="cartSummary">
     <h3>Product</h3>
-    <div class="summary-line">
-      <span>Silver Protected Hoops (QTY: 2)</span>
-      <span>$360.00</span><br><br>
-
-
-    </div>
 
     <div class="summary-line">
-      <span>Subtotal</span>
-      <span>$360.00</span><br><br>
-
-    </div>
-
-    <div class="summary-line">
-      <span>Shipping</span>
-      <span>Flat rate</span><br><br>
-
-
+      <span id="summaryProductNameQty">Product Name (QTY: 1)</span>
+      <span id="summaryProductTotalPrice">$0.00</span>
     </div>
 
     <div class="summary-line total-line">
       <span>Total</span>
-      <span>$360.00</span><br>
+      <span id="summaryTotal">$0.00</span>
+    </div>
+<br>
 
     </div>
   </div>
-</div>
+
+
+
+<script src="bill.js"></script>
 
 </body>
 </html>

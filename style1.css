@@ -136,6 +136,10 @@ body {
     position: sticky;
     top: 80px;
 }
+
+html {
+    scroll-behavior: smooth;
+}
 .sidebar h2{
     font-size: 18px;
     margin-bottom: 10px;

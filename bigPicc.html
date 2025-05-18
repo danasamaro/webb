@@ -22,7 +22,7 @@
             const description = localStorage.getItem("selectedDescription");
 
             if (imageSrc) document.getElementById("productImage").src = imageSrc;
-            if (price) document.getElementById("productPrice").innerText = "$" + price;
+            if (price) document.getElementById("productPrice").innerText =  price;
             if (name) document.getElementById("productName").innerText = name;
             if (description) document.querySelector(".description").innerText = description;
 
@@ -60,8 +60,41 @@
         }
 
 
+        function addToCart() {
+            const qty = parseInt(document.getElementById("quantity").innerText || "1");
+            const name = document.getElementById("productName").innerText;
+            const price = document.getElementById("productPrice").innerText.replace('$', '');
+            const image = document.getElementById("productImage").src;
+            const description = document.querySelector(".description").innerText;
+
+            const product = {
+                name,
+                price: parseFloat(price),
+                qty,
+                image,
+                description
+            };
+
+            // جلب المنتجات السابقة (أو مصفوفة فاضية)
+            let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+            // إذا المنتج موجود بالفعل (بنفس الاسم)، زيد الكمية
+            const existing = cartItems.find(item => item.name === name);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cartItems.push(product);
+            }
+
+            // حفظ المنتجات
+            localStorage.setItem("cartItems", JSON.stringify(cartItems));
+
+            // الانتقال إلى صفحة الفاتورة
+            window.location.href = "buyNow.html";
+        }
 
     </script>
+
 
 
 
@@ -357,7 +390,7 @@
             <button class="bttn" id="addToCartBtn">Add to Cart</button>
                 <input type="hidden" name="product" id="productInput">
                 <input type="hidden" name="price" id="priceInput">
-                <button  class="bttn" type="submit" onclick="location.href='buyNow.html'">Buy Now</button>
+            <button class="bttn" type="button" onclick="addToCart()">Buy Now</button>
         </div>
 
         <div class="extra-buttons">

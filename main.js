@@ -503,3 +503,6 @@ function addToLiked() {
         alert("This item is already in your wishlist.");
     }
 }
+
+
+
