@@ -389,48 +389,8 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-function loadCartItem() {
-    const container = document.getElementById("cartItemsContainer");
-    const emptyMessage = document.getElementById("emptyCartMessage");
 
-    const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
 
-    if (cartItems.length === 0) {
-        container.innerHTML = "";
-        emptyMessage.style.display = "block";
-        return;
-    }
-
-    emptyMessage.style.display = "none";
-    container.innerHTML = "";
-
-    cartItems.forEach((item, index) => {
-        const itemBox = document.createElement("div");
-        itemBox.classList.add("cart-item-box");
-
-        itemBox.innerHTML = `
-            <img src="${item.image}" alt="${item.name}" class="cart-item-image">
-            <div class="cart-item-details">
-                <p class="cart-item-name">${item.name}</p>
-                <p class="cart-item-qty">Quantity: ${item.qty}</p>
-                <p class="cart-item-price">Price: $${item.price}</p>
-                <button class="remove-btn" data-index="${index}">Remove</button>
-            </div>
-        `;
-
-        container.appendChild(itemBox);
-    });
-
-    // تفعيل أزرار الحذف
-    document.querySelectorAll(".remove-btn").forEach(button => {
-        button.addEventListener("click", function () {
-            const index = this.getAttribute("data-index");
-            cartItems.splice(index, 1); // حذف العنصر من المصفوفة
-            localStorage.setItem("cartItems", JSON.stringify(cartItems));
-            loadCartItem(); // إعادة تحميل السلة
-        });
-    });
-}
 //liked
 
 
