@@ -94,6 +94,26 @@
         }
 
 
+        document.addEventListener("DOMContentLoaded", function () {
+            const img = document.getElementById("productImage");
+            const name = document.getElementById("productName");
+            const price = document.getElementById("productPrice");
+            const description = document.getElementById("productDescription");
+
+            const imageSrc = localStorage.getItem("selectedImage");
+            const productName = localStorage.getItem("selectedName");
+            const productPrice = localStorage.getItem("selectedPrice");
+            const productDescription = localStorage.getItem("selectedDescription");
+
+            if (imageSrc && productName && productPrice && productDescription) {
+                img.src = imageSrc;
+                name.innerText = productName;
+                price.innerText = productPrice;
+                description.innerText = productDescription;
+            } else {
+                console.warn("Product data is missing from localStorage.");
+            }
+        });
 
 
     </script>

@@ -138,12 +138,6 @@ document.getElementById("close-search").addEventListener("click", function () {
 
 
 
-
-///////////
-
-
-
-
 //search
 document.addEventListener("DOMContentLoaded", () => {
     const products = [
@@ -390,7 +384,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-/*
+
 
 function loadCartItem() {
     const container = document.getElementById("cartItemsContainer");
@@ -433,7 +427,7 @@ function loadCartItem() {
             loadCartItem(); // إعادة تحميل السلة
         });
     });
-}*/
+}
 //liked
 
 
@@ -536,7 +530,7 @@ function filterByPrice() {
 //picture search
 
 
-/*
+
 
     const productsData = [
     { name: "Twilight Shine Ring", img: "ring6", price: "49.99$" },
@@ -612,8 +606,52 @@ function filterByPrice() {
 }
 });
 
-function goToProductPage() {
-    // إذا كنت قد خزّنت بيانات المنتج بالفعل (كما تفعل في الصفحة)، فلا حاجة لتخزينها هنا مرة أخرى
-    window.location.href = "bigPicc.html"; // أو أي صفحة HTML تعرض المنتج بالتفصيل
+
+
+
+
+let matchedProduct = null;
+
+document.getElementById("imageInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        const preview = document.getElementById("preview");
+        preview.src = event.target.result;
+        preview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+
+    const fileName = file.name.toLowerCase();
+    const match = productsData.find(product => fileName.includes(product.img));
+    matchedProduct = match; // نحفظه للاستخدام في showDetails
+
+    const resultsDiv = document.getElementById("searchResults");
+    if (match) {
+        resultsDiv.innerHTML = `
+            <h4>We found it!</h4>
+            <div style="border:1px solid #ccc; padding:10px; border-radius:8px;">
+              <strong>${match.name}</strong><br>
+              Price: ${match.price}<br>
+              <img src="images/${match.img}.webp" style="width:100px; margin-top:5px;">
+            </div>
+        `;
+    } else {
+        resultsDiv.innerHTML = "<p>We didn't find this item</p>";
+    }
+});
+function ShowDetails() {
+    if (matchedProduct) {
+        localStorage.setItem("selectedName", matchedProduct.name);
+        localStorage.setItem("selectedPrice", matchedProduct.price);
+        localStorage.setItem("selectedImage", `images/${matchedProduct.img}.webp`);
+        localStorage.setItem("selectedDescription", "This is a beautiful and elegant piece."); // أو وصف حقيقي لو متاح
+        window.location.href = "bigPicc.html";
+    } else {
+        alert("Please select a valid item first.");
+    }
 }
-*/
+
+
