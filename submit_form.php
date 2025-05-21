@@ -2,17 +2,14 @@
 $servername = "localhost";
 $username = "root";
 $password = "";
-$dbname = "info"; // اسم قاعدة البيانات
+$dbname = "info";
 
-// إنشاء الاتصال
 $conn = new mysqli($servername, $username, $password, $dbname);
 
-// التحقق من الاتصال
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-// جمع البيانات من الفورم
 $first_name = $_POST['first_name'];
 $last_name = $_POST['last_name'];
 $country = $_POST['country'];
@@ -21,7 +18,6 @@ $street_address = $_POST['street'];
 $phone = $_POST['phone'];
 $email = $_POST['email'];
 
-// أمر الإدخال
 $sql = "INSERT INTO userInfo (FirstName, LastName, Country, City, StreetAddress, PhoneNumber, Email)
         VALUES ('$first_name', '$last_name', '$country', '$city', '$street_address', '$phone', '$email')";
 

@@ -390,7 +390,50 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+/*
 
+function loadCartItem() {
+    const container = document.getElementById("cartItemsContainer");
+    const emptyMessage = document.getElementById("emptyCartMessage");
+
+    const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+    if (cartItems.length === 0) {
+        container.innerHTML = "";
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+    container.innerHTML = "";
+
+    cartItems.forEach((item, index) => {
+        const itemBox = document.createElement("div");
+        itemBox.classList.add("cart-item-box");
+
+        itemBox.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+            <div class="cart-item-details">
+                <p class="cart-item-name">${item.name}</p>
+                <p class="cart-item-qty">Quantity: ${item.qty}</p>
+                <p class="cart-item-price">Price: $${item.price}</p>
+                <button class="remove-btn" data-index="${index}">Remove</button>
+            </div>
+        `;
+
+        container.appendChild(itemBox);
+    });
+
+    // تفعيل أزرار الحذف
+    document.querySelectorAll(".remove-btn").forEach(button => {
+        button.addEventListener("click", function () {
+            const index = this.getAttribute("data-index");
+            cartItems.splice(index, 1); // حذف العنصر من المصفوفة
+            localStorage.setItem("cartItems", JSON.stringify(cartItems));
+            loadCartItem(); // إعادة تحميل السلة
+        });
+    });
+}*/
 //liked
 
 
@@ -438,7 +481,7 @@ function loadLikedItems() {
     });
 
     // تفعيل أزرار الحذف
-    document.querySelectorAll(".remove-liked-btn").forEach(button => {
+    document.querySelectorAll(".remove-btn").forEach(button =>  {
         button.addEventListener("click", function () {
             const index = this.getAttribute("data-index");
             likedItems.splice(index, 1);
@@ -487,3 +530,90 @@ function filterByPrice() {
         }
     });
 }
+
+
+
+//picture search
+
+
+/*
+
+    const productsData = [
+    { name: "Twilight Shine Ring", img: "ring6", price: "49.99$" },
+    { name: "Golden Loop Hoops", img: "ear4", price: "49.99$" },
+    { name: "Minimal Charm Bracelet", img: "b4", price: "34.99$" },
+    { name: "Diamond Charm Necklace", img: "ne3", price: "49.99$" },
+    { name: "Classic Pearl Drops", img: "ear2", price: "49.99$" },
+    { name: "Minimalist Silver Necklace", img: "ne4", price: "49.99$" },
+    { name: "Diamond Halo Ring", img: "ring5", price: "150.99$" },
+    { name: "Royal Elegance Ring", img: "ring1", price: "59.99$" },
+    { name: "Golden Link Bracelet", img: "b3", price: "39.99$" },
+    { name: "Crystal Bloom Studs", img: "ear6", price: "49.99$" },
+    { name: "Crystal Charm Ring", img: "ring333", price: "49.99$" },
+    { name: "Rose Petal Earrings", img: "ear1", price: "49.99$" },
+    { name: "Elegant Pearl Necklace", img: "ne1", price: "49.99$" },
+    { name: "Silver Twist Bracelet", img: "b2", price: "44.99$" },
+    { name: "Elegance Tear Earrings", img: "ear5", price: "49.99$" },
+    { name: "Moonlight Spark Ring", img: "ring2", price: "49.99$" },
+    { name: "Shimmer Studs", img: "ear3", price: "49.99$" },
+    { name: "Classic Gold Necklace", img: "ne2", price: "49.99$" },
+    { name: "Golden Crown Ring", img: "ring4", price: "100.99$" },
+    { name: "Beaded Boho Bracelet", img: "bra1", price: "29.99$" },
+    ];
+
+    document.getElementById("imageInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // عرض الصورة
+    const reader = new FileReader();
+    reader.onload = function(event) {
+    const preview = document.getElementById("preview");
+    preview.src = event.target.result;
+    preview.style.display = "block";
+};
+    reader.readAsDataURL(file);
+
+    // اسم الصورة
+    const fileName = file.name.toLowerCase();
+
+    // البحث عن المطابقة في اسم الصورة
+    const match = productsData.find(product => fileName.includes(product.img));
+
+    const resultsDiv = document.getElementById("searchResults");
+    if (match) {
+    resultsDiv.innerHTML = `
+        <h4>We found it!</h4>
+        <div style="border:1px solid #ccc; padding:10px; border-radius:8px;">
+          <strong>${match.name}</strong><br>
+          Price: ${match.price}<br>
+          <img src="images/${match.img}.webp" style="width:100px; margin-top:5px;">
+        </div>
+      `;
+} else {
+    resultsDiv.innerHTML = "<p>We didn't find this item</p>";
+}
+});
+
+    const imageInput = document.getElementById("imageInput");
+    const preview = document.getElementById("preview");
+
+    imageInput.addEventListener("change", function () {
+    const file = imageInput.files[0];
+    if (file) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+    preview.src = e.target.result;
+    preview.style.display = "block";
+};
+    reader.readAsDataURL(file);
+} else {
+    preview.style.display = "none";
+}
+});
+
+function goToProductPage() {
+    // إذا كنت قد خزّنت بيانات المنتج بالفعل (كما تفعل في الصفحة)، فلا حاجة لتخزينها هنا مرة أخرى
+    window.location.href = "bigPicc.html"; // أو أي صفحة HTML تعرض المنتج بالتفصيل
+}
+*/
