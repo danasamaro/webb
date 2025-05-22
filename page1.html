@@ -37,7 +37,7 @@
     </ul>
     <div class="icons">
         <i class="fas fa-search" id="search-icon"></i>
-        <i class="far fa-user" onclick="location.href='buyNow.html'"></i>
+        <i class="far fa-user" id="openSignup"></i>
         <i class="fa-regular fa-heart" id="likedToggleBtn" title="Open Wishlist" ></i>
         <i class="fas fa-shopping-cart" id="cartToggleBtn"></i>
     </div>
@@ -159,6 +159,21 @@
 
 
 
+<div style="max-width: 800px; margin: 50px auto; padding: 30px; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center;">
+    <h3 style="font-size: 24px; color: #333; margin-bottom: 20px;"> Search for items ⌕</h3>
+
+    <input type="file" id="imageInput" accept="image/*"
+           style="padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+
+    <br>
+
+    <img id="preview" style="max-width: 200px; margin-top: 20px; display: none; border-radius: 10px; border: 1px solid #ccc;">
+
+    <div id="searchResults" style="margin-top: 30px; font-size: 18px; color: #444;"></div>
+    <button class="bttn" style="background-color: #010101;color: white; padding: 10px 20px" onclick="ShowDetails()">View Product Page</button>
+
+</div>
+
 <div class="last-one">
     <img src="images/lasttt.PNG" alt="lastpic">
 </div>
@@ -242,22 +257,6 @@
 </div>
 
 
-
-<div style="max-width: 800px; margin: 50px auto; padding: 30px; background-color: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center;">
-    <h3 style="font-size: 24px; color: #333; margin-bottom: 20px;">🔍 Search for items</h3>
-
-    <input type="file" id="imageInput" accept="image/*"
-           style="padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
-
-    <br>
-
-    <img id="preview" style="max-width: 200px; margin-top: 20px; display: none; border-radius: 10px; border: 1px solid #ccc;">
-
-    <div id="searchResults" style="margin-top: 30px; font-size: 18px; color: #444;"></div>
-    <button class="bttn" style="background-color: #010101;color: white; padding: 10px 20px" onclick="ShowDetails()">View Product Page</button>
-
-</div>
-<hr style="margin: 50px 0;">
 
 
 

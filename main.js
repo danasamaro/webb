@@ -17,7 +17,7 @@ plusBtn1.onclick = () => {
 
 
 
-/*
+
 
 // فتح نافذة تسجيل الدخول عند الضغط على الأيقونة
 document.getElementById("openSignup").addEventListener("click", function () {
@@ -65,7 +65,22 @@ document.querySelectorAll(".toggle-password").forEach(icon => {
         input.type = input.type === "password" ? "text" : "password";
     });
 });
-*/
+
+
+
+//
+document.getElementById("signinSubmit").addEventListener("click", function () {
+    const email = document.getElementById("signinEmail").value.trim();
+    const password = document.getElementById("signinPassword").value;
+
+    // تحقق من المدخلات
+    if (email === "admin" && password === "12345") {
+        // تحويل المستخدم إلى صفحة المدير
+        window.location.href = "admin.html";
+    } else {
+        alert("Incorrect email or password.");
+    }
+});
 
 
 
