@@ -396,8 +396,7 @@ html {
 
 .modal-content {
     background: white;
-    padding:100px 20px;
-
+    padding:65px 20px;
     max-width: 400px;
     max-height: 600px;
     margin: 80px auto;

@@ -116,6 +116,22 @@
         });
 
 
+        document.getElementById("shareButton").addEventListener("click", function () {
+            const url = window.location.href; // الحصول على الرابط الحالي
+
+            // استخدام Clipboard API للنسخ
+            navigator.clipboard.writeText(url).then(() => {
+                const msg = document.getElementById("copyMessage");
+                msg.style.display = "inline"; // إظهار الرسالة
+                setTimeout(() => {
+                    msg.style.display = "none"; // إخفاء الرسالة بعد 2 ثانية
+                }, 2000);
+            }).catch(err => {
+                alert("حدث خطأ أثناء نسخ الرابط: " + err);
+            });
+        });
+
+
     </script>
 
 
@@ -418,7 +434,9 @@
 
         <div class="extra-buttons">
             <i class="fa-regular fa-heart" title="Add to Wishlist" onclick="addToLiked()"></i>
-            <i class="fa-solid fa-share-nodes" title="Share"></i>
+            <i class="fa-solid fa-share-nodes" title="Share" id="shareButton"  style="cursor: pointer;"></i>
+            <span id="copyMessage" style="display: none; color: green; margin-left: 10px;">Link copied</span>
+
         </div>
 
         <div class="payment-icons">

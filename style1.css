@@ -128,8 +128,8 @@ body {
 }
 .sidebar{
     width: 190px;
-    background-color:white ;
-    color:black;
+    background-color:black ;
+    color:white;
     padding: 20px;
     text-align: left;
     border-right:1px solid white;
